@@ -203,60 +203,55 @@
       letter-spacing: .1em;
       color: var(--accent);
     }
-    /* Links: vertical list */
+    /* Links: vertical pill stack */
     .links {
       display: flex;
       flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
       width: 100%;
       max-width: 370px;
       margin: 28px auto 0;
-      border-top: 1px solid var(--line);
     }
     .link-btn {
       position: relative;
       overflow: hidden;
       isolation: isolate;
       width: 100%;
-      min-height: 66px;
-      padding: 13px 10px;
+      min-height: 58px;
+      padding: 0 20px 0 18px;
       display: flex;
       align-items: center;
       gap: 13px;
       text-align: left;
-      border: 0;
-      border-bottom: 1px solid var(--line);
-      background: transparent;
-      transition: background 240ms ease;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 10px 24px rgba(0, 0, 0, .35);
+      color: var(--text);
+      transition: background 280ms ease, border-color 280ms ease, box-shadow 280ms ease, transform 280ms var(--ease), color 280ms ease;
       animation: rise 600ms var(--ease-out) backwards;
     }
     .link-btn:nth-child(1) { animation-delay: .18s; }
     .link-btn:nth-child(2) { animation-delay: .26s; }
-    .link-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .14), transparent 72%);
-      transition: opacity 240ms ease;
+    .link-btn:focus-visible {
+      background: #f5f5f5;
+      border-color: #f5f5f5;
+      color: #050505;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .5), 0 0 30px -10px rgba(255, 255, 255, .35);
     }
-    .link-btn:hover, .link-btn:focus-visible {
-      background: rgba(255, 255, 255, .035);
-    }
-    .link-btn:hover::before, .link-btn:focus-visible::before { opacity: 1; }
-    .link-btn:focus-visible { outline-offset: -2px; border-radius: 6px; }
+    .link-btn:focus-visible .icon,
+    .link-btn:focus-visible .arrow { color: #050505; }
+    .link-btn:focus-visible .sub { color: #4a4a4a; }
+    .link-btn:focus-visible .arrow { transform: translate(2px, -2px); }
     .icon {
       display: grid;
       place-items: center;
-      width: 40px;
-      height: 40px;
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, .16);
-      background: rgba(255, 255, 255, .06);
       color: var(--accent);
-      transition: transform 240ms var(--ease), background 240ms ease, border-color 240ms ease, color 240ms ease;
+      transition: color 280ms ease, transform 280ms var(--ease);
     }
     .icon svg { width: 20px; height: 20px; }
     .btn-copy {
@@ -267,16 +262,16 @@
       flex: 1;
       min-width: 0;
     }
-    .label { font-size: 16px; font-weight: 600; line-height: 1.1; letter-spacing: -.015em; color: var(--text); }
-    .sub { font: 500 10px/1.3 var(--font-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .arrow { display: inline-flex; flex-shrink: 0; color: var(--faint); transition: color 160ms ease, transform 240ms var(--ease); }
+    .label { font-size: 16px; font-weight: 600; line-height: 1.1; letter-spacing: -.015em; color: inherit; }
+    .sub { font: 500 10px/1.3 var(--font-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 280ms ease; }
+    .arrow { display: inline-flex; flex-shrink: 0; color: var(--faint); transition: color 280ms ease, transform 280ms var(--ease); }
     .arrow svg { width: 15px; height: 15px; }
     .ripple {
       position: absolute;
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, .2);
+      background: rgba(128, 128, 128, .3);
       transform: translate(-50%, -50%);
       pointer-events: none;
       animation: ripple .75s ease-out forwards;
@@ -375,16 +370,19 @@
     @keyframes ripple { to { transform: translate(-50%, -50%) scale(40); opacity: 0; } }
 
     @media (hover: hover) and (pointer: fine) {
-      .link-btn:hover .icon {
-        transform: translateY(-1px) rotate(-5deg);
-        background: rgba(255, 255, 255, .12);
-        border-color: rgba(255, 255, 255, .32);
-        color: var(--accent-strong);
+      .link-btn:hover {
+        background: #f5f5f5;
+        border-color: #f5f5f5;
+        color: #050505;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, .5), 0 0 30px -10px rgba(255, 255, 255, .35);
       }
-      .link-btn:hover .arrow { color: var(--accent-strong); transform: translate(2px, -2px); }
+      .link-btn:hover .icon { color: #050505; transform: translateX(2px); }
+      .link-btn:hover .sub { color: #4a4a4a; }
+      .link-btn:hover .arrow { color: #050505; transform: translate(2px, -2px); }
     }
     @media (hover: none), (pointer: coarse) {
-      .link-btn:active { background: rgba(255, 255, 255, .05); }
+      .link-btn:active { background: rgba(255, 255, 255, .12); }
     }
 
     @media (max-width: 620px) {
@@ -393,8 +391,8 @@
       .motion { top: 13px; right: 13px; min-height: 32px; padding: 0 10px; }
       .avatar { width: 86px; height: 86px; }
       h1 { margin-top: 20px; font-size: clamp(2.65rem, 12vw, 3.4rem); }
-      .links { margin-top: 24px; }
-      .link-btn { min-height: 62px; padding: 12px 8px; gap: 12px; }
+      .links { margin-top: 24px; gap: 10px; }
+      .link-btn { min-height: 54px; padding: 0 16px 0 14px; gap: 11px; }
       .btn-copy { gap: 8px; }
     }
     @media (max-width: 380px) {
@@ -521,22 +519,10 @@
       if (motionQuery.addEventListener) motionQuery.addEventListener('change', applyMotion);
       applyMotion();
 
-      /* Button spotlight, tilt and tap ripple */
+      /* Tap ripple on the link pills */
       (function () {
-        var fine = matchMedia('(hover: hover) and (pointer: fine)');
         var buttons = document.querySelectorAll('.link-btn');
         buttons.forEach(function (btn) {
-          var reset = function () {
-            ['--mx', '--my'].forEach(function (key) { btn.style.removeProperty(key); });
-          };
-          btn.addEventListener('pointermove', function (event) {
-            if (!motionOn() || !fine.matches) return;
-            var rect = btn.getBoundingClientRect();
-            var x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-            var y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-            btn.style.setProperty('--mx', (x * 100) + '%');
-            btn.style.setProperty('--my', (y * 100) + '%');
-          }, { passive: true });
           btn.addEventListener('pointerdown', function (event) {
             if (!motionOn()) return;
             var rect = btn.getBoundingClientRect();
@@ -549,9 +535,6 @@
             ripple.addEventListener('animationend', function () { ripple.remove(); }, { once: true });
             setTimeout(function () { ripple.remove(); }, 900);
           }, { passive: true });
-          btn.addEventListener('pointerleave', reset);
-          btn.addEventListener('pointercancel', reset);
-          window.addEventListener('laplace:motionchange', reset);
         });
       })();
 
