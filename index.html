@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#06080b">
+  <meta name="theme-color" content="#050505">
   <meta name="description" content="Laplace — projects, profiles, and a place to connect.">
   <title>Laplace — Profile</title>
   <link rel="canonical" href="https://l2place.github.io/">
@@ -26,18 +26,18 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #06080b;
-      --text: #f4f7fa;
-      --muted: #a6b2bc;
-      --faint: #72808b;
-      --accent: #7fd4ec;
-      --accent-strong: #c4eefb;
+      --bg: #050505;
+      --text: #f5f5f5;
+      --muted: #ababab;
+      --faint: #757575;
+      --accent: #ededed;
+      --accent-strong: #ffffff;
       --line: rgba(255, 255, 255, .08);
       --line-2: rgba(255, 255, 255, .13);
       --btn-a: rgba(255, 255, 255, .05);
       --btn-b: rgba(255, 255, 255, .02);
-      --btn-hover-a: rgba(127, 212, 236, .12);
-      --btn-hover-b: rgba(127, 212, 236, .04);
+      --btn-hover-a: rgba(255, 255, 255, .1);
+      --btn-hover-b: rgba(255, 255, 255, .03);
       --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
       --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
@@ -62,14 +62,14 @@
     }
     a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    ::selection { background: var(--accent); color: #04151b; }
+    ::selection { background: var(--accent); color: #050505; }
 
     /* Scenery */
     .scene { position: fixed; inset: 0; z-index: -4; overflow: hidden; pointer-events: none; background: var(--bg); }
     .scene-bg {
       position: absolute;
       inset: -7%;
-      background: #0a0d11 url("background.jpg") 72% 30% / cover no-repeat;
+      background: #080808 url("background.jpg") 72% 30% / cover no-repeat;
       filter: grayscale(1) contrast(1.06) brightness(.62);
       animation: bg-drift 26s ease-in-out infinite alternate;
       will-change: transform;
@@ -78,9 +78,9 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 62% 70% at 50% 48%, rgba(6, 8, 11, .5) 0%, rgba(6, 8, 11, .8) 52%, rgba(6, 8, 11, .96) 100%),
-        linear-gradient(180deg, rgba(6, 8, 11, .55) 0%, transparent 24%, transparent 66%, rgba(6, 8, 11, .88) 100%),
-        linear-gradient(90deg, rgba(6, 8, 11, .62) 0%, transparent 40%, transparent 68%, rgba(6, 8, 11, .58) 100%);
+        radial-gradient(ellipse 62% 70% at 50% 48%, rgba(5, 5, 5, .5) 0%, rgba(5, 5, 5, .8) 52%, rgba(5, 5, 5, .96) 100%),
+        linear-gradient(180deg, rgba(5, 5, 5, .55) 0%, transparent 24%, transparent 66%, rgba(5, 5, 5, .88) 100%),
+        linear-gradient(90deg, rgba(5, 5, 5, .62) 0%, transparent 40%, transparent 68%, rgba(5, 5, 5, .58) 100%);
     }
     .scene-mist { position: absolute; inset: -12%; overflow: hidden; }
     .scene-mist::before, .scene-mist::after {
@@ -93,12 +93,12 @@
     }
     .scene-mist::before {
       top: -22%; left: -18%;
-      background: radial-gradient(ellipse, rgba(127, 212, 236, .12), transparent 64%);
+      background: radial-gradient(ellipse, rgba(255, 255, 255, .12), transparent 64%);
       animation: mist-drift 15s ease-in-out infinite alternate;
     }
     .scene-mist::after {
       bottom: -28%; right: -18%;
-      background: radial-gradient(ellipse, rgba(233, 244, 250, .08), transparent 64%);
+      background: radial-gradient(ellipse, rgba(240, 240, 240, .06), transparent 64%);
       animation: mist-drift 21s -6s ease-in-out infinite alternate-reverse;
     }
     .scene-grain {
@@ -130,13 +130,13 @@
       text-align: center;
       border: 1px solid var(--line-2);
       border-radius: 28px;
-      background: linear-gradient(168deg, rgba(19, 24, 30, .84), rgba(8, 11, 15, .88));
+      background: linear-gradient(168deg, rgba(22, 22, 22, .84), rgba(8, 8, 8, .88));
       -webkit-backdrop-filter: blur(22px) saturate(120%);
       backdrop-filter: blur(22px) saturate(120%);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, .09),
         0 34px 90px rgba(0, 0, 0, .62),
-        0 0 110px -34px rgba(127, 212, 236, .32);
+        0 0 110px -34px rgba(255, 255, 255, .32);
       animation: rise 700ms var(--ease-out) backwards;
     }
     .panel::before {
@@ -145,7 +145,7 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(58% 36% at 50% 0%, rgba(127, 212, 236, .13), transparent 72%);
+      background: radial-gradient(58% 36% at 50% 0%, rgba(255, 255, 255, .13), transparent 72%);
     }
 
     .motion {
@@ -162,14 +162,14 @@
       border: 1px solid var(--line-2);
       border-radius: 999px;
       color: var(--muted);
-      background: rgba(6, 9, 12, .5);
+      background: rgba(6, 6, 6, .5);
       font: 500 9.5px/1 var(--font-mono);
       letter-spacing: .1em;
       text-transform: uppercase;
       cursor: pointer;
       transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
     }
-    .motion:hover { color: var(--text); border-color: rgba(127, 212, 236, .45); background: rgba(14, 19, 25, .85); }
+    .motion:hover { color: var(--text); border-color: rgba(255, 255, 255, .45); background: rgba(18, 18, 18, .85); }
     .motion svg { width: 11px; height: 11px; flex-shrink: 0; }
     .play-icon { display: none; }
     html[data-motion='off'] .play-icon { display: block; }
@@ -183,10 +183,10 @@
       margin: 0 auto;
       border-radius: 50%;
       object-fit: cover;
-      border: 1px solid rgba(127, 212, 236, .45);
+      border: 1px solid rgba(255, 255, 255, .45);
       box-shadow:
-        0 0 0 6px rgba(127, 212, 236, .07),
-        0 0 48px -8px rgba(127, 212, 236, .38),
+        0 0 0 6px rgba(255, 255, 255, .07),
+        0 0 48px -8px rgba(255, 255, 255, .38),
         0 18px 40px rgba(0, 0, 0, .55);
       animation: floaty 6s ease-in-out infinite;
     }
@@ -251,13 +251,13 @@
       z-index: -1;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(127, 212, 236, .2), transparent 70%);
+      background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .2), transparent 70%);
       transition: opacity 260ms ease;
     }
     .link-btn:hover, .link-btn:focus-visible {
-      border-color: rgba(127, 212, 236, .48);
+      border-color: rgba(255, 255, 255, .48);
       background: linear-gradient(155deg, var(--btn-hover-a), var(--btn-hover-b));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 14px 32px rgba(0, 0, 0, .42), 0 0 34px -14px rgba(127, 212, 236, .4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 14px 32px rgba(0, 0, 0, .42), 0 0 34px -14px rgba(255, 255, 255, .4);
     }
     .link-btn:hover::before, .link-btn:focus-visible::before { opacity: 1; }
     .link-btn:focus-visible { outline-offset: 3px; }
@@ -268,8 +268,8 @@
       height: 38px;
       flex-shrink: 0;
       border-radius: 11px;
-      border: 1px solid rgba(127, 212, 236, .18);
-      background: rgba(127, 212, 236, .08);
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .08);
       color: var(--accent);
       transition: transform 260ms var(--ease), background 260ms ease, border-color 260ms ease, color 260ms ease;
     }
@@ -284,7 +284,7 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: rgba(196, 238, 251, .2);
+      background: rgba(255, 255, 255, .2);
       transform: translate(-50%, -50%);
       pointer-events: none;
       animation: ripple .75s ease-out forwards;
@@ -311,7 +311,7 @@
       height: 6px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(127, 212, 236, .14), 0 0 12px rgba(127, 212, 236, .65);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, .14), 0 0 12px rgba(255, 255, 255, .65);
       animation: pulse 2.6s ease-in-out infinite;
     }
     .live-label { color: var(--accent-strong); }
@@ -362,7 +362,7 @@
       padding: 12px 16px;
       border-radius: 8px;
       background: var(--accent);
-      color: #04151b;
+      color: #050505;
       font: 600 12px/1 var(--font-mono);
       transform: translateY(-200%);
     }
@@ -388,8 +388,8 @@
       }
       .link-btn:hover .icon {
         transform: translateY(-1px) rotate(-5deg);
-        background: rgba(127, 212, 236, .16);
-        border-color: rgba(127, 212, 236, .36);
+        background: rgba(255, 255, 255, .16);
+        border-color: rgba(255, 255, 255, .36);
         color: var(--accent-strong);
       }
       .link-btn:hover .arrow { color: var(--accent-strong); transform: translate(2px, -2px); }
@@ -585,10 +585,10 @@
         sprite.width = sprite.height = 64;
         var brush = sprite.getContext('2d');
         var glow = brush.createRadialGradient(32, 32, 0, 32, 32, 32);
-        glow.addColorStop(0, 'rgba(228,246,252,1)');
-        glow.addColorStop(.13, 'rgba(196,234,246,.8)');
-        glow.addColorStop(.38, 'rgba(127,212,236,.2)');
-        glow.addColorStop(1, 'rgba(127,212,236,0)');
+        glow.addColorStop(0, 'rgba(255,255,255,1)');
+        glow.addColorStop(.13, 'rgba(235,235,235,.8)');
+        glow.addColorStop(.38, 'rgba(210,210,210,.2)');
+        glow.addColorStop(1, 'rgba(210,210,210,0)');
         brush.fillStyle = glow;
         brush.fillRect(0, 0, 64, 64);
 
@@ -655,7 +655,7 @@
             if (st.life > st.duration) { streaks.splice(s, 1); continue; }
             var sx = st.x - st.life * 300, sy = st.y + st.life * 200;
             var tail = ctx.createLinearGradient(sx, sy, sx + 95, sy - 63);
-            tail.addColorStop(0, '#cdeef9'); tail.addColorStop(1, '#cdeef900');
+            tail.addColorStop(0, '#e8e8e8'); tail.addColorStop(1, '#e8e8e800');
             ctx.globalAlpha = Math.sin(st.life / st.duration * Math.PI) * .45;
             ctx.strokeStyle = tail;
             ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 95, sy - 63); ctx.stroke();
@@ -665,7 +665,7 @@
             rp.life += dt;
             if (rp.life > 1) { ripples.splice(r, 1); continue; }
             ctx.globalAlpha = (1 - rp.life) * .35;
-            ctx.strokeStyle = '#cdeef9'; ctx.lineWidth = 1;
+            ctx.strokeStyle = '#e8e8e8'; ctx.lineWidth = 1;
             ctx.beginPath(); ctx.arc(rp.x, rp.y, 8 + rp.life * 110, 0, Math.PI * 2); ctx.stroke();
           }
           ctx.globalAlpha = 1;
