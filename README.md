@@ -19,4 +19,4 @@ No build step. Open `index.html` or serve the folder statically.
 
 - Centered glass profile panel over the dark cinematic backdrop: avatar, name, handle, then two link buttons (GitHub, Discord), with a live activity line and centered footer.
 - Motion follows `prefers-reduced-motion` and can be toggled in the header; the choice is stored in local storage.
-- The live activity line reads from the existing public visitor counter on `https://l2place.github.io/` and stays hidden everywhere else or when the counter is unreachable. The displayed visits total adds 2 every 12 hours from 2027-01-01 00:00 UTC on top of the real recorded count (display only; the Worker data is unchanged).
+- The live activity line reads from the existing public visitor counter on `https://l2place.github.io/` and stays hidden everywhere else or when the counter is unreachable. The displayed visits total adds 2 every 6 hours from 2027-01-01 00:00 UTC on top of the real recorded count (display only; the Worker data is unchanged).
