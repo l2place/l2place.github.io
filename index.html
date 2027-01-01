@@ -18,8 +18,7 @@
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
-      var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      d.dataset.motion = rm ? 'off' : 'on';
+      d.dataset.motion = 'on';
     })();
   </script>
   <style>
@@ -68,8 +67,8 @@
       position: absolute;
       inset: -12%;
       background: #070707 url("background.jpg") 50% 36% / cover no-repeat;
-      filter: blur(9px) saturate(.82) contrast(1.02) brightness(.48);
-      animation: bg-drift 28s ease-in-out infinite alternate;
+      filter: blur(9px) saturate(.86) contrast(1.02) brightness(.48);
+      animation: bg-drift 17s ease-in-out infinite alternate;
       will-change: transform;
     }
     .scene-grade {
@@ -83,9 +82,9 @@
       position: absolute;
       inset: -35%;
       pointer-events: none;
-      background: linear-gradient(112deg, transparent 41%, rgba(255, 255, 255, .04) 46%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, .04) 54%, transparent 59%);
+      background: linear-gradient(112deg, transparent 38%, rgba(255, 255, 255, .06) 45%, rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, .06) 55%, transparent 62%);
       transform: translateX(-65%);
-      animation: beam-sweep 19s cubic-bezier(.37, 0, .63, 1) infinite;
+      animation: beam-sweep 10s cubic-bezier(.37, 0, .63, 1) infinite;
       mix-blend-mode: screen;
       will-change: transform;
     }
@@ -100,23 +99,25 @@
     }
     .scene-mist::before {
       top: -22%; left: -18%;
-      background: radial-gradient(ellipse, rgba(255, 255, 255, .12), transparent 64%);
-      animation: mist-drift 15s ease-in-out infinite alternate;
+      background: radial-gradient(ellipse, rgba(255, 255, 255, .16), transparent 64%);
+      animation: mist-drift 10s ease-in-out infinite alternate;
     }
     .scene-mist::after {
       bottom: -28%; right: -18%;
-      background: radial-gradient(ellipse, rgba(240, 240, 240, .06), transparent 64%);
-      animation: mist-drift 21s -6s ease-in-out infinite alternate-reverse;
+      background: radial-gradient(ellipse, rgba(255, 90, 104, .08), transparent 64%);
+      animation: mist-drift 14s -6s ease-in-out infinite alternate-reverse;
     }
     .scene-grain {
       position: absolute;
-      inset: 0;
-      opacity: .05;
+      inset: -4%;
+      opacity: .055;
       mix-blend-mode: soft-light;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       background-size: 180px 180px;
+      animation: grain-shift 1.1s steps(4) infinite;
     }
     #particles { position: fixed; inset: 0; z-index: -3; width: 100%; height: 100%; pointer-events: none; }
+    #motes { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
 
     /* Center stage */
     .shell {
@@ -144,7 +145,7 @@
         inset 0 1px 0 rgba(255, 255, 255, .08),
         0 30px 80px rgba(0, 0, 0, .62),
         0 0 90px -34px rgba(255, 51, 71, .28);
-      animation: rise 700ms var(--ease-out) backwards;
+      animation: rise 700ms var(--ease-out) backwards, panel-float 7s .8s ease-in-out infinite alternate;
     }
     .panel::before {
       content: '';
@@ -152,20 +153,22 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(62% 40% at 50% 0%, rgba(255, 51, 71, .08), transparent 72%);
-      animation: panel-breath 7s ease-in-out infinite alternate;
+      background: radial-gradient(62% 40% at 50% 0%, rgba(255, 51, 71, .12), transparent 72%);
+      animation: panel-breath 4.5s ease-in-out infinite alternate;
     }
     .spark {
       position: absolute;
-      width: 9px;
-      height: 9px;
-      background: rgba(255, 255, 255, .7);
+      width: 11px;
+      height: 11px;
+      background: rgba(255, 255, 255, .8);
       clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
       pointer-events: none;
-      animation: twinkle 3.8s ease-in-out infinite;
+      animation: twinkle 3s ease-in-out infinite;
     }
-    .spark-a { top: 17px; left: 19px; background: var(--red); filter: drop-shadow(0 0 6px rgba(255, 51, 71, .7)); }
-    .spark-b { right: 19px; bottom: 17px; animation-delay: 1.9s; }
+    .spark-a { top: 17px; left: 19px; background: var(--red); filter: drop-shadow(0 0 7px rgba(255, 51, 71, .8)); }
+    .spark-b { right: 19px; bottom: 17px; animation-delay: 1.5s; }
+    .spark-c { top: 17px; right: 19px; width: 8px; height: 8px; animation-delay: .7s; }
+    .spark-d { left: 19px; bottom: 17px; width: 8px; height: 8px; background: var(--red); filter: drop-shadow(0 0 6px rgba(255, 51, 71, .7)); animation-delay: 2.2s; }
 
     .avatar-wrap {
       position: relative;
@@ -174,7 +177,7 @@
       margin: 0 auto;
       display: grid;
       place-items: center;
-      animation: floaty 6s ease-in-out infinite, ring-glow 5s ease-in-out infinite alternate;
+      animation: floaty 5s ease-in-out infinite, ring-glow 3.2s ease-in-out infinite alternate;
     }
     .avatar {
       display: block;
@@ -185,6 +188,7 @@
       object-position: 50% 50%;
       border: 1px solid rgba(255, 255, 255, .35);
       box-shadow: 0 14px 32px rgba(0, 0, 0, .55);
+      animation: avatar-breathe 4.6s ease-in-out infinite alternate;
     }
     .avatar-ring {
       position: absolute;
@@ -192,7 +196,8 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      animation: ring-spin 14s linear infinite;
+      filter: drop-shadow(0 0 5px rgba(255, 51, 71, .55));
+      animation: ring-spin 6s linear infinite;
     }
 
     h1 {
@@ -204,11 +209,23 @@
       letter-spacing: -.05em;
       color: var(--text);
     }
-    h1 > span {
+    h1 .name-text {
+      display: inline-block;
+      background: linear-gradient(105deg, #ffffff 0%, #f2f2f2 32%, #6e6e6e 47%, #ffffff 56%, #f2f2f2 72%, #ffffff 100%);
+      background-size: 260% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: name-shine 4.8s ease-in-out infinite;
+    }
+    h1 .dot {
+      display: inline-block;
       color: var(--red);
+      -webkit-text-fill-color: var(--red);
       margin-left: .02em;
-      text-shadow: 0 0 18px rgba(255, 51, 71, .5);
-      animation: dot-pulse 3.2s ease-in-out infinite;
+      text-shadow: 0 0 18px rgba(255, 51, 71, .55);
+      animation: dot-pulse 2s ease-in-out infinite;
     }
     .handle {
       margin: 8px 0 0;
@@ -223,16 +240,22 @@
       width: min(100%, 190px);
       margin: 14px auto 0;
     }
-    .orn-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .22)); }
-    .orn-line:last-child { transform: scaleX(-1); }
+    .orn-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .15) 28%, rgba(255, 51, 71, .9) 50%, rgba(255, 255, 255, .15) 72%, transparent 100%);
+      background-size: 200% 100%;
+      animation: line-run 2.6s linear infinite;
+    }
+    .orn-line:last-child { transform: scaleX(-1); animation-direction: reverse; }
     .orn-star {
       width: 11px;
       height: 11px;
       flex-shrink: 0;
       background: var(--red);
       clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
-      filter: drop-shadow(0 0 6px rgba(255, 51, 71, .75));
-      animation: star-turn 11s linear infinite;
+      filter: drop-shadow(0 0 7px rgba(255, 51, 71, .85));
+      animation: star-turn 4.2s linear infinite;
     }
 
     /* Links: stacked glass cards */
@@ -266,17 +289,27 @@
     }
     .link-btn:nth-child(1) { animation-delay: .16s; }
     .link-btn:nth-child(2) { animation-delay: .23s; }
+    .link-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: radial-gradient(130px circle at 0% 50%, rgba(255, 51, 71, .32), transparent 72%);
+      animation: edge-breathe 3.4s ease-in-out infinite alternate;
+    }
+    .link-btn:nth-child(2)::before { animation-delay: 1.1s; }
     .link-btn::after {
       content: '';
       position: absolute;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: linear-gradient(105deg, transparent 34%, rgba(255, 255, 255, .05) 46%, rgba(255, 90, 104, .14) 50%, rgba(255, 255, 255, .05) 54%, transparent 66%);
+      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .09) 44%, rgba(255, 110, 122, .26) 50%, rgba(255, 255, 255, .09) 56%, transparent 70%);
       transform: translateX(-130%);
-      animation: sheen 7.5s ease-in-out infinite;
+      animation: sheen 4.8s ease-in-out infinite;
     }
-    .link-btn:nth-child(2)::after { animation-delay: 1.1s; }
+    .link-btn:nth-child(2)::after { animation-delay: .9s; }
     .link-btn:focus-visible {
       border-color: rgba(255, 51, 71, .55);
       background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .03));
@@ -322,8 +355,14 @@
       animation: rise 600ms .32s var(--ease-out) backwards;
     }
     .live-row[hidden] { display: none; }
-    .live-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .18)); }
-    .live-line:last-child { transform: scaleX(-1); }
+    .live-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .15) 28%, rgba(255, 51, 71, .9) 50%, rgba(255, 255, 255, .15) 72%, transparent 100%);
+      background-size: 200% 100%;
+      animation: line-run 2.6s linear infinite;
+    }
+    .live-line:last-child { transform: scaleX(-1); animation-direction: reverse; }
     .activity {
       display: inline-flex;
       align-items: center;
@@ -337,6 +376,7 @@
       text-transform: uppercase;
       color: var(--muted);
       white-space: nowrap;
+      animation: pill-breathe 3s ease-in-out infinite alternate;
     }
     .dot {
       position: relative;
@@ -411,8 +451,8 @@
 
     /* Motion */
     @keyframes bg-drift {
-      0% { transform: translate3d(calc(var(--scene-x, 0px) - 1.6%), calc(var(--scene-y, 0px) - 1%), 0) scale(1.06); }
-      100% { transform: translate3d(calc(var(--scene-x, 0px) + 1.6%), calc(var(--scene-y, 0px) + 1.2%), 0) scale(1.15); }
+      0% { transform: translate3d(calc(var(--scene-x, 0px) - 2.2%), calc(var(--scene-y, 0px) - 1.4%), 0) scale(1.05); }
+      100% { transform: translate3d(calc(var(--scene-x, 0px) + 2.2%), calc(var(--scene-y, 0px) + 1.6%), 0) scale(1.18); }
     }
     @keyframes beam-sweep {
       0%, 52% { transform: translateX(-65%); }
@@ -428,26 +468,53 @@
     @keyframes ripple { to { transform: translate(-50%, -50%) scale(40); opacity: 0; } }
     @keyframes ring-spin { to { transform: rotate(360deg); } }
     @keyframes ring-glow {
-      from { filter: drop-shadow(0 0 14px rgba(255, 51, 71, .16)); }
-      to { filter: drop-shadow(0 0 30px rgba(255, 51, 71, .42)); }
+      from { filter: drop-shadow(0 0 12px rgba(255, 51, 71, .24)); }
+      to { filter: drop-shadow(0 0 40px rgba(255, 51, 71, .68)); }
     }
     @keyframes dot-pulse {
-      0%, 100% { text-shadow: 0 0 14px rgba(255, 51, 71, .45); }
-      50% { text-shadow: 0 0 26px rgba(255, 51, 71, .85); }
+      0%, 100% { text-shadow: 0 0 12px rgba(255, 51, 71, .4); transform: scale(1); }
+      50% { text-shadow: 0 0 28px rgba(255, 51, 71, .95); transform: scale(1.15); }
     }
-    @keyframes panel-breath { from { opacity: .55; } to { opacity: 1; } }
+    @keyframes panel-breath { from { opacity: .5; } to { opacity: 1; } }
+    @keyframes panel-float { from { translate: 0 3px; } to { translate: 0 -4px; } }
+    @keyframes avatar-breathe { from { transform: scale(1); } to { transform: scale(1.045); } }
+    @keyframes name-shine {
+      0% { background-position: 150% 0; }
+      58% { background-position: -150% 0; }
+      100% { background-position: -150% 0; }
+    }
     @keyframes twinkle {
-      0%, 100% { opacity: .25; transform: scale(.7) rotate(0deg); }
-      50% { opacity: .9; transform: scale(1.1) rotate(45deg); }
+      0%, 100% { opacity: .12; transform: translateY(0) scale(.55) rotate(0deg); }
+      50% { opacity: 1; transform: translateY(-3px) scale(1.25) rotate(45deg); }
     }
-    @keyframes star-turn { to { transform: rotate(360deg); } }
+    @keyframes star-turn {
+      0% { transform: rotate(0deg) scale(.85); }
+      50% { transform: rotate(180deg) scale(1.35); }
+      100% { transform: rotate(360deg) scale(.85); }
+    }
+    @keyframes line-run {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+    @keyframes edge-breathe { from { opacity: .25; } to { opacity: 1; } }
+    @keyframes pill-breathe {
+      from { border-color: rgba(255, 255, 255, .1); box-shadow: 0 0 0 rgba(255, 51, 71, 0); }
+      to { border-color: rgba(255, 51, 71, .5); box-shadow: 0 0 18px -6px rgba(255, 51, 71, .5); }
+    }
     @keyframes ping {
-      0% { transform: scale(1); opacity: .7; }
-      70%, 100% { transform: scale(3.2); opacity: 0; }
+      0% { transform: scale(1); opacity: .75; }
+      70%, 100% { transform: scale(3.6); opacity: 0; }
     }
     @keyframes sheen {
-      0%, 62% { transform: translateX(-130%); }
-      88%, 100% { transform: translateX(130%); }
+      0%, 45% { transform: translateX(-130%); }
+      80%, 100% { transform: translateX(130%); }
+    }
+    @keyframes grain-shift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-1.5%, 1%); }
+      50% { transform: translate(1%, -1.5%); }
+      75% { transform: translate(-1%, -1%); }
+      100% { transform: translate(0, 0); }
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -509,15 +576,6 @@
     html[data-motion='off'] .link-btn:hover,
     html[data-motion='off'] .link-btn:hover .icon,
     html[data-motion='off'] .link-btn:hover .arrow { transform: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html:not([data-motion='on']) *,
-      html:not([data-motion='on']) *::before,
-      html:not([data-motion='on']) *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
   </style>
 </head>
 <body>
@@ -535,14 +593,16 @@
     <main class="panel" id="main">
       <span class="spark spark-a" aria-hidden="true"></span>
       <span class="spark spark-b" aria-hidden="true"></span>
+      <span class="spark spark-c" aria-hidden="true"></span>
+      <span class="spark spark-d" aria-hidden="true"></span>
       <div class="avatar-wrap">
         <img class="avatar" src="logo.jpg" width="92" height="92" alt="Laplace logo" fetchpriority="high">
         <svg class="avatar-ring" viewBox="0 0 120 120" fill="none" aria-hidden="true">
           <circle cx="60" cy="60" r="58.5" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
-          <circle cx="60" cy="60" r="58.5" stroke="#ff3347" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="44 122 30 172" stroke-dashoffset="-16"/>
+          <circle cx="60" cy="60" r="58.5" stroke="#ff3347" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="72 100 48 148" stroke-dashoffset="-16"/>
         </svg>
       </div>
-      <h1 id="profile-name">Laplace<span>.</span></h1>
+      <h1 id="profile-name"><span class="name-text">Laplace</span><span class="dot">.</span></h1>
       <p class="handle">@l2place</p>
       <div class="ornament" aria-hidden="true">
         <span class="orn-line"></span>
@@ -585,23 +645,22 @@
       <a href="https://github.com/l2place/l2place.github.io" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </footer>
   </div>
+  <canvas id="motes" aria-hidden="true"></canvas>
 
   <script>
     (function () {
       'use strict';
       var root = document.documentElement;
-      var motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 
       function motionOn() {
-        return !motionQuery.matches;
+        return true;
       }
 
       function applyMotion() {
-        root.dataset.motion = motionOn() ? 'on' : 'off';
+        root.dataset.motion = 'on';
         window.dispatchEvent(new Event('laplace:motionchange'));
       }
 
-      if (motionQuery.addEventListener) motionQuery.addEventListener('change', applyMotion);
       applyMotion();
 
       /* Animated tab title: types "Laplace Links" in a loop */
@@ -613,7 +672,6 @@
         var ticks = 26;
         var caret = true;
         setInterval(function () {
-          if (motionQuery.matches) { document.title = full; return; }
           if (mode === 'hold') {
             caret = !caret;
             document.title = full + (caret ? ' |' : '');
@@ -672,7 +730,7 @@
         var particles = [], orbs = [], ripples = [], streaks = [];
         var width = 0, height = 0, frame = null, previous = 0, elapsed = 0, nextStreak = 1.5;
         var rand = function (min, max) { return min + Math.random() * (max - min); };
-        var enabled = function () { return motionOn() && !document.hidden; };
+        var enabled = function () { return !document.hidden; };
 
         var sprite = document.createElement('canvas');
         sprite.width = sprite.height = 64;
@@ -699,16 +757,16 @@
           var depth = rand(.3, 1);
           return {
             x: rand(0, width), y: rand(0, height), depth: depth,
-            speed: 18 + depth * 35, size: 6 + depth * 10,
-            phase: rand(0, Math.PI * 2), drift: rand(-11, 11)
+            speed: 24 + depth * 44, size: 7 + depth * 11,
+            phase: rand(0, Math.PI * 2), drift: rand(-14, 14)
           };
         }
         function makeOrb() {
           return {
             x: rand(0, width), y: rand(0, height),
-            radius: rand(34, 118), speed: rand(4, 13),
-            drift: rand(-8, 8), sway: rand(6, 18),
-            phase: rand(0, Math.PI * 2), alpha: rand(.05, .14)
+            radius: rand(30, 128), speed: rand(8, 22),
+            drift: rand(-12, 12), sway: rand(10, 24),
+            phase: rand(0, Math.PI * 2), alpha: rand(.08, .2)
           };
         }
         function resize() {
@@ -719,10 +777,10 @@
           canvas.style.width = width + 'px';
           canvas.style.height = height + 'px';
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          var count = Math.min(96, Math.max(36, Math.round(width * height / 13500)));
+          var count = Math.min(128, Math.max(44, Math.round(width * height / 10500)));
           particles.length = 0;
           for (var i = 0; i < count; i++) particles.push(makeParticle());
-          var orbCount = Math.min(9, Math.max(3, Math.round(width * height / 200000)));
+          var orbCount = Math.min(11, Math.max(4, Math.round(width * height / 150000)));
           orbs.length = 0;
           for (var o = 0; o < orbCount; o++) orbs.push(makeOrb());
           render(0);
@@ -767,13 +825,13 @@
             if (p.y < -24) { p.y = height + 24; p.x = rand(0, width); }
             if (p.x < -24) p.x = width + 24;
             if (p.x > width + 24) p.x = -24;
-            ctx.globalAlpha = Math.min(.85, .24 + p.depth * .3 + Math.sin(elapsed * 1.6 + p.phase) * .12 + proximity * .35);
-            var size = p.size + proximity * 9;
+            ctx.globalAlpha = Math.min(.95, .34 + p.depth * .32 + Math.sin(elapsed * 1.9 + p.phase) * .16 + proximity * .35);
+            var size = p.size + proximity * 10;
             ctx.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
           }
           if (dt && elapsed > nextStreak) {
-            streaks.push({ x: rand(width * .15, width * .95), y: rand(-80, height * .3), life: 0, duration: 1.15 });
-            nextStreak = elapsed + rand(3.2, 5.5);
+            streaks.push({ x: rand(width * .15, width * .95), y: rand(-80, height * .3), life: 0, duration: 1.1 });
+            nextStreak = elapsed + rand(1.9, 3.4);
           }
           ctx.lineWidth = 1;
           for (var s = streaks.length - 1; s >= 0; s--) {
@@ -830,6 +888,125 @@
           resizeTimer = setTimeout(resize, 100);
         });
         window.addEventListener('laplace:motionchange', sync);
+        document.addEventListener('visibilitychange', sync);
+        window.addEventListener('pagehide', function () {
+          if (frame !== null) cancelAnimationFrame(frame);
+          frame = null;
+        });
+        window.addEventListener('pageshow', function (event) { if (event.persisted) sync(); });
+        resize();
+        sync();
+      })();
+
+      /* Foreground drifting sparks over everything */
+      (function () {
+        var canvas = document.getElementById('motes');
+        var ctx = canvas && canvas.getContext('2d');
+        if (!ctx) return;
+        var pointer = { x: 0, y: 0, active: false };
+        var motes = [];
+        var width = 0, height = 0, frame = null, previous = 0, elapsed = 0;
+        var rand = function (min, max) { return min + Math.random() * (max - min); };
+        var enabled = function () { return !document.hidden; };
+
+        function makeSprite(rgb) {
+          var c = document.createElement('canvas');
+          c.width = c.height = 48;
+          var x = c.getContext('2d');
+          var g = x.createRadialGradient(24, 24, 0, 24, 24, 24);
+          g.addColorStop(0, 'rgba(255,255,255,.95)');
+          g.addColorStop(.18, 'rgba(' + rgb + ',.78)');
+          g.addColorStop(.45, 'rgba(' + rgb + ',.24)');
+          g.addColorStop(1, 'rgba(' + rgb + ',0)');
+          x.fillStyle = g;
+          x.fillRect(0, 0, 48, 48);
+          return c;
+        }
+        var sprites = [makeSprite('255,255,255'), makeSprite('255,64,82')];
+
+        function makeMote(spawnHigh) {
+          var depth = rand(.35, 1);
+          return {
+            x: rand(0, width),
+            y: spawnHigh ? height + rand(10, 70) : rand(0, height),
+            depth: depth,
+            size: 4 + depth * 10,
+            speed: 16 + depth * 46,
+            sway: rand(10, 34),
+            drift: rand(-10, 10),
+            phase: rand(0, Math.PI * 2),
+            alpha: rand(.25, .6),
+            red: Math.random() < 0.3 ? 1 : 0
+          };
+        }
+
+        function resize() {
+          width = innerWidth; height = innerHeight;
+          var dpr = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var count = Math.min(42, Math.max(18, Math.round(width * height / 38000)));
+          motes.length = 0;
+          for (var i = 0; i < count; i++) motes.push(makeMote(false));
+          render(0);
+        }
+
+        function render(dt) {
+          elapsed += dt;
+          ctx.clearRect(0, 0, width, height);
+          ctx.globalCompositeOperation = 'lighter';
+          for (var i = 0; i < motes.length; i++) {
+            var m = motes[i];
+            m.y -= m.speed * dt;
+            m.x += (m.drift + Math.sin(elapsed * .8 + m.phase) * m.sway) * dt;
+            if (pointer.active) {
+              var dx = m.x - pointer.x, dy = m.y - pointer.y;
+              var dist = Math.hypot(dx, dy);
+              if (dist < 150 && dist > 1) {
+                var push = (1 - dist / 150) * 90 * dt;
+                m.x += (dx / dist) * push;
+                m.y += (dy / dist) * push;
+              }
+            }
+            if (m.y < -30) { m.y = height + rand(10, 60); m.x = rand(0, width); }
+            if (m.x < -30) m.x = width + 30;
+            if (m.x > width + 30) m.x = -30;
+            var twinkle = 0.6 + 0.4 * Math.sin(elapsed * 1.7 + m.phase);
+            ctx.globalAlpha = m.alpha * twinkle;
+            var s = m.size * (0.8 + 0.35 * Math.sin(elapsed * 1.1 + m.phase));
+            ctx.drawImage(sprites[m.red], m.x - s / 2, m.y - s / 2, s, s);
+          }
+          ctx.globalAlpha = 1;
+          ctx.globalCompositeOperation = 'source-over';
+        }
+        function animate(now) {
+          frame = null;
+          if (!enabled()) return;
+          var dt = previous ? Math.min((now - previous) / 1000, .05) : 0;
+          previous = now;
+          render(dt);
+          frame = requestAnimationFrame(animate);
+        }
+        function sync() {
+          if (frame !== null) cancelAnimationFrame(frame);
+          frame = null;
+          previous = 0;
+          if (enabled()) frame = requestAnimationFrame(animate);
+          else render(0);
+        }
+        window.addEventListener('pointermove', function (event) {
+          pointer.x = event.clientX; pointer.y = event.clientY; pointer.active = true;
+        }, { passive: true });
+        root.addEventListener('pointerleave', function () { pointer.active = false; });
+        window.addEventListener('pointercancel', function () { pointer.active = false; }, { passive: true });
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 100);
+        });
         document.addEventListener('visibilitychange', sync);
         window.addEventListener('pagehide', function () {
           if (frame !== null) cancelAnimationFrame(frame);
