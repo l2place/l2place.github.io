@@ -3,1031 +3,900 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Laplace — Portfolio</title>
-  <link rel="icon" href="data:,">
-  <meta name="theme-color" content="#0B0B0E">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06080b">
+  <meta name="description" content="Laplace — projects, profiles, and a place to connect.">
+  <title>Laplace — Profile</title>
   <link rel="canonical" href="https://l2place.github.io/">
-  <meta property="og:title" content="Laplace — Portfolio">
-  <meta property="og:url" content="https://l2place.github.io/">
+  <meta property="og:title" content="Laplace — Profile">
+  <meta property="og:description" content="Projects, profiles, and a place to connect.">
   <meta property="og:type" content="website">
-  <script>document.documentElement.classList.add('js');</script>
+  <meta property="og:url" content="https://l2place.github.io/">
+  <link rel="icon" href="favicon.svg?v=20261231b" type="image/svg+xml">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var p = null;
+      try { p = localStorage.getItem('laplace-motion'); } catch (e) {}
+      var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.dataset.motion = (p === 'on' || (p !== 'off' && !sys)) ? 'on' : 'off';
+    })();
+  </script>
   <style>
-    @font-face {
-      font-family: 'Montserrat';
-      font-style: normal;
-      font-weight: 500;
-      font-display: swap;
-      src: url('https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtZ6Hw5aXo.woff2') format('woff2');
+    :root {
+      color-scheme: dark;
+      --bg: #06080b;
+      --text: #f4f7fa;
+      --muted: #a6b2bc;
+      --faint: #72808b;
+      --accent: #7fd4ec;
+      --accent-strong: #c4eefb;
+      --line: rgba(255, 255, 255, .08);
+      --line-2: rgba(255, 255, 255, .14);
+      --panel-a: rgba(18, 23, 29, .8);
+      --panel-b: rgba(8, 11, 15, .76);
+      --panel-hover-a: rgba(25, 32, 40, .9);
+      --panel-hover-b: rgba(12, 17, 22, .88);
+      --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-text-size-adjust: 100%;
     }
-    @font-face {
-      font-family: 'Inter';
-      font-style: normal;
-      font-weight: 100 900;
-      font-display: swap;
-      src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
-    }
-
-    :root { color-scheme: dark; }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-      background: #0B0B0E;
-    }
-    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      min-height: 100svh;
+      isolation: isolate;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
       -webkit-font-smoothing: antialiased;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      color: #9A968E;
-      overscroll-behavior: none;
+      text-rendering: optimizeLegibility;
     }
-    a {
-      color: #9A968E;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-    a:hover { color: #FFFFFF; }
-    a:focus-visible { outline: 1px solid #F2EFE9; outline-offset: 4px; }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    ::selection { background: var(--accent); color: #04151b; }
 
-    /* Identity block */
-    .identity {
-      position: fixed;
-      left: 45px;
-      top: 14px;
-      z-index: 5;
-    }
-    .identity .avatar {
-      display: block;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      object-fit: cover;
-      -webkit-user-drag: none;
-    }
-    .identity .name {
+    /* Scenery */
+    .scene { position: fixed; inset: 0; z-index: -4; overflow: hidden; pointer-events: none; background: var(--bg); }
+    .scene-bg {
       position: absolute;
-      left: 52px;
-      top: 0;
-      display: block;
-      padding-top: 1px;
-      font-family: 'Montserrat', system-ui, sans-serif;
-      font-weight: 500;
-      font-size: 15.5px;
-      letter-spacing: 0.42em;
-      line-height: 1;
-      color: #F2EFE9;
-      white-space: nowrap;
+      inset: -7%;
+      background: #0a0d11 url("background.jpg") 70% 32% / cover no-repeat;
+      filter: grayscale(1) contrast(1.08) brightness(.78);
+      animation: bg-drift 26s ease-in-out infinite alternate;
+      will-change: transform;
     }
-    .identity .links {
-      position: absolute;
-      left: 52px;
-      top: 34px;
-      display: flex;
-      gap: 28px;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-weight: 400;
-      font-size: 15.2px;
-      line-height: 1;
-      letter-spacing: -0.005em;
-      white-space: nowrap;
-    }
-    .identity .links a { display: block; color: #9A968E; }
-    .identity .links a:hover { color: #FFFFFF; }
-
-    /* Phone / tablet portrait identity */
-    .compact .identity { left: 20px; top: 22px; }
-    .compact .identity .avatar { width: 32px; height: 32px; }
-    .compact .identity .name {
-      left: 42px;
-      top: 0;
-      font-size: 14px;
-      letter-spacing: 0.38em;
-    }
-    .compact .identity .links {
-      left: 42px;
-      top: 31px;
-      gap: 22px;
-      font-size: 14px;
-    }
-
-    /* Stage */
-    .stage {
-      position: fixed;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      z-index: 1;
-      overflow: hidden;
-    }
-    .stage canvas {
+    .scene-grade {
       position: absolute;
       inset: 0;
-      display: block;
+      background:
+        linear-gradient(90deg, var(--bg) 0%, rgba(6, 8, 11, .96) 25%, rgba(6, 8, 11, .78) 46%, rgba(6, 8, 11, .16) 73%, rgba(6, 8, 11, .44) 100%),
+        linear-gradient(0deg, var(--bg) 0%, rgba(6, 8, 11, .48) 15%, transparent 38%, rgba(6, 8, 11, .3) 100%),
+        radial-gradient(86% 72% at 78% 35%, rgba(127, 212, 236, .12), transparent 60%);
+    }
+    .scene-mist { position: absolute; inset: -12%; overflow: hidden; }
+    .scene-mist::before, .scene-mist::after {
+      content: '';
+      position: absolute;
+      width: 70%;
+      height: 70%;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    .scene-mist::before {
+      top: -22%; left: -18%;
+      background: radial-gradient(ellipse, rgba(127, 212, 236, .12), transparent 64%);
+      animation: mist-drift 15s ease-in-out infinite alternate;
+    }
+    .scene-mist::after {
+      bottom: -28%; right: -18%;
+      background: radial-gradient(ellipse, rgba(233, 244, 250, .08), transparent 64%);
+      animation: mist-drift 21s -6s ease-in-out infinite alternate-reverse;
+    }
+    .scene-grain {
+      position: absolute;
+      inset: 0;
+      opacity: .05;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    #particles { position: fixed; inset: 0; z-index: -3; width: 100%; height: 100%; pointer-events: none; }
+
+    /* Frame */
+    .shell {
+      width: min(100%, 1280px);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 68px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .top {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .16em;
+      color: var(--text);
+      border-radius: 6px;
+    }
+    .brand svg { width: 26px; height: 26px; color: var(--accent); flex-shrink: 0; }
+    .brand small {
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .14em;
+      color: var(--faint);
+      padding-left: 11px;
+      border-left: 1px solid var(--line-2);
+    }
+    .tools { display: inline-flex; align-items: center; gap: 14px; }
+    .edition {
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .16em;
+      color: var(--faint);
+      text-transform: uppercase;
+    }
+    .motion {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(8, 11, 15, .55);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+    .motion:hover { color: var(--text); border-color: rgba(127, 212, 236, .45); background: rgba(14, 19, 25, .8); }
+    .motion svg { width: 12px; height: 12px; }
+    .play-icon { display: none; }
+    html[data-motion='off'] .play-icon { display: block; }
+    html[data-motion='off'] .pause-icon { display: none; }
+
+    main {
+      flex: 1;
       width: 100%;
-      height: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(30px, 5.5vh, 58px) 0 clamp(26px, 4.5vh, 46px);
     }
 
-    /* CSS 3D fallback drum */
-    .drum-root {
-      position: absolute;
-      width: 0;
-      height: 0;
-      perspective: 1510px;
-      perspective-origin: 0 0;
+    /* Hero */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 clamp(18px, 2.6vh, 26px);
+      font: 550 11px/1 var(--font-mono);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
-    .drum-rot {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 0;
-      height: 0;
-      transform-style: preserve-3d;
+    .eyebrow::before { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .7; }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 650;
+      font-size: clamp(4.1rem, 10.2vw, 9rem);
+      line-height: .84;
+      letter-spacing: -.068em;
+      color: var(--text);
+      text-wrap: balance;
     }
-    .cover {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 282px;
-      height: 282px;
-      transform-style: preserve-3d;
+    h1 > span { color: var(--accent); margin-left: .02em; }
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: clamp(22px, 3.4vh, 32px);
     }
-    .face {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      background-color: #1E1E25;
-      background-repeat: no-repeat;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+    .avatar {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, .24);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .55), 0 0 0 4px rgba(127, 212, 236, .07);
+      animation: floaty 6s ease-in-out infinite;
     }
-    .face.back { transform: rotateX(180deg); }
-    .cap {
+    .who-copy { min-width: 0; }
+    .handle {
+      margin: 0;
+      font: 550 13px/1.2 var(--font-mono);
+      letter-spacing: .03em;
+      color: var(--text);
+    }
+    .tagline {
+      margin: 7px 0 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    /* Links */
+    .links-wrap { margin-top: clamp(32px, 5.4vh, 52px); }
+    .links-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 13px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+    }
+    .links-head h2 {
+      margin: 0;
+      font: 550 10px/1 var(--font-mono);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .links-head span {
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      perspective: 1000px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-width: 0;
+      min-height: 156px;
+      padding: 18px 19px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      border: 1px solid var(--line-2);
+      border-radius: 18px;
+      background: linear-gradient(155deg, var(--panel-a), var(--panel-b));
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(14px) saturate(120%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 16px 36px rgba(0, 0, 0, .34);
+      transition: border-color 280ms ease, background 280ms ease, box-shadow 280ms ease, transform 280ms var(--ease);
+      animation: rise 620ms var(--ease-out) backwards;
+    }
+    .card:nth-child(1) { animation-delay: .14s; }
+    .card:nth-child(2) { animation-delay: .22s; }
+    .card::before {
+      content: '';
       position: absolute;
-      left: -11px;
-      top: 291px;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-weight: 400;
-      font-size: 9.3px;
-      line-height: 1;
-      letter-spacing: 0.01em;
-      color: #8C887F;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(127, 212, 236, .18), transparent 68%);
+      transition: opacity 280ms ease;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 34%, rgba(196, 238, 251, .07) 46%, rgba(196, 238, 251, .13) 50%, transparent 64%);
+      transform: translateX(-130%);
+      animation: sheen 9s ease-in-out infinite;
+    }
+    .card:nth-child(2)::after { animation-delay: .5s; }
+    .card:hover, .card:focus-visible {
+      border-color: rgba(127, 212, 236, .46);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 20px 44px rgba(0, 0, 0, .48), 0 0 40px -14px rgba(127, 212, 236, .36);
+    }
+    .card:hover::before, .card:focus-visible::before { opacity: 1; }
+    .card:focus-visible { outline-offset: 3px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      border: 1px solid rgba(127, 212, 236, .18);
+      background: rgba(127, 212, 236, .08);
+      color: var(--accent);
+      transition: transform 280ms var(--ease), background 280ms ease, border-color 280ms ease, color 280ms ease;
+    }
+    .icon svg { width: 24px; height: 24px; }
+    .arrow { display: inline-flex; color: var(--faint); transition: color 160ms ease, transform 280ms var(--ease); }
+    .arrow svg { width: 16px; height: 16px; }
+    .card-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .label {
+      font-size: 20px;
+      font-weight: 650;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      color: var(--text);
+    }
+    .sub {
+      font: 500 11px/1.3 var(--font-mono);
+      letter-spacing: .04em;
+      color: var(--muted);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ripple {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(196, 238, 251, .2);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: ripple .75s ease-out forwards;
+    }
+
+    /* Live activity */
+    .activity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 14px;
+      min-height: 28px;
+      font: 500 10.5px/1.3 var(--font-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: rise 620ms .38s var(--ease-out) backwards;
+    }
+    .activity[hidden] { display: none; }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(127, 212, 236, .14), 0 0 12px rgba(127, 212, 236, .65);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+    .live-label { color: var(--accent-strong); }
+    .activity strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .02em; padding-right: 3px; }
+    .sep { width: 1px; height: 11px; background: var(--line-2); }
+    .stat { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+
+    /* Footer */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-top: 1px solid var(--line);
+      padding: 19px 0 max(22px, env(safe-area-inset-bottom));
+      color: var(--faint);
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .motto { color: rgba(114, 128, 139, .72); }
+    footer a { display: inline-flex; align-items: center; gap: 8px; border-radius: 4px; transition: color 160ms ease; }
+    footer a:hover { color: var(--text); }
+    .side-caption {
+      position: fixed;
+      right: clamp(8px, 1.4vw, 20px);
+      top: 50%;
+      z-index: 1;
+      transform: translateY(-50%) rotate(180deg);
+      writing-mode: vertical-rl;
+      font: 500 9px/1 var(--font-mono);
+      letter-spacing: .34em;
+      color: rgba(255, 255, 255, .28);
       pointer-events: none;
     }
 
-    /* Entrance */
-    html.js .identity .avatar,
-    html.js .identity .name,
-    html.js .identity .links a {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 1s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
-    html.js .identity .links a:nth-child(1) { transition-delay: 0.08s; }
-    html.js .identity .links a:nth-child(2) { transition-delay: 0.16s; }
-    html.js .identity .links a:nth-child(3) { transition-delay: 0.24s; }
-    html.js.ready .identity .avatar,
-    html.js.ready .identity .name,
-    html.js.ready .identity .links a {
-      opacity: 1;
-      transform: translateY(0);
+    .skip {
+      position: fixed;
+      z-index: 10;
+      top: 12px;
+      left: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #04151b;
+      font: 600 12px/1 var(--font-mono);
+      transform: translateY(-200%);
+    }
+    .skip:focus { transform: translateY(0); }
+
+    /* Motion */
+    @keyframes bg-drift {
+      0% { transform: translate3d(calc(var(--scene-x, 0px) - 1.2%), calc(var(--scene-y, 0px) - .8%), 0) scale(1.07); }
+      100% { transform: translate3d(calc(var(--scene-x, 0px) + 1.4%), calc(var(--scene-y, 0px) + 1%), 0) scale(1.15); }
+    }
+    @keyframes mist-drift {
+      from { transform: translate3d(-5%, -5%, 0) scale(.9); }
+      to { transform: translate3d(36%, 22%, 0) scale(1.3); }
+    }
+    @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+    @keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    @keyframes sheen {
+      0%, 58% { transform: translateX(-130%); }
+      88%, 100% { transform: translateX(130%); }
+    }
+    @keyframes ripple { to { transform: translate(-50%, -50%) scale(64); opacity: 0; } }
+
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover {
+        transform: perspective(1000px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        background: linear-gradient(155deg, var(--panel-hover-a), var(--panel-hover-b));
+      }
+      .card:hover .icon {
+        transform: translateY(-2px) rotate(-5deg);
+        background: rgba(127, 212, 236, .14);
+        border-color: rgba(127, 212, 236, .34);
+        color: var(--accent-strong);
+      }
+      .card:hover .arrow { color: var(--accent-strong); transform: translate(2px, -2px); }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .card:active { background: linear-gradient(155deg, var(--panel-hover-a), var(--panel-hover-b)); }
     }
 
+    @media (max-width: 900px) {
+      .edition { display: none; }
+      .side-caption { display: none; }
+      .scene-bg { background-position: 70% 30%; }
+      .scene-grade {
+        background:
+          linear-gradient(180deg, rgba(6, 8, 11, .84) 0%, rgba(6, 8, 11, .66) 30%, rgba(6, 8, 11, .86) 62%, var(--bg) 92%),
+          radial-gradient(120% 60% at 72% 30%, rgba(127, 212, 236, .1), transparent 60%);
+      }
+    }
+    @media (max-width: 620px) {
+      .top { min-height: 66px; }
+      .brand { gap: 9px; font-size: 11px; }
+      .brand svg { width: 23px; height: 23px; }
+      .motion { min-height: 40px; padding: 0 12px; }
+      main { padding-top: clamp(26px, 5vh, 44px); }
+      h1 { font-size: clamp(3.55rem, 17vw, 6rem); }
+      .avatar { width: 56px; height: 56px; border-radius: 16px; }
+      .links { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .card { min-height: 86px; padding: 14px 16px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 15px; }
+      .card-top { display: contents; }
+      .icon { order: 1; width: 44px; height: 44px; }
+      .card-copy { order: 2; flex: 1; }
+      .arrow { order: 3; }
+      .label { font-size: 18px; }
+      .sub { white-space: normal; }
+      .motto { display: none; }
+    }
+    @media (max-width: 380px) {
+      .brand small { display: none; }
+      .motion span { font-size: 9px; }
+      .tagline { font-size: 14px; }
+    }
+
+    html[data-motion='off'] *,
+    html[data-motion='off'] *::before,
+    html[data-motion='off'] *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-motion='off'] .card::after { display: none; }
+    html[data-motion='off'] .card:hover,
+    html[data-motion='off'] .card:hover .icon,
+    html[data-motion='off'] .card:hover .arrow { transform: none; }
+
     @media (prefers-reduced-motion: reduce) {
-      html.js .identity .avatar,
-      html.js .identity .name,
-      html.js .identity .links a {
-        opacity: 1 !important;
-        transform: none !important;
+      html:not([data-motion='on']) *,
+      html:not([data-motion='on']) *::before,
+      html:not([data-motion='on']) *::after {
+        animation: none !important;
         transition: none !important;
       }
-      a { transition: none; }
+      html:not([data-motion='on']) .card::after { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="identity">
-    <img class="avatar" src="https://raw.githubusercontent.com/l2place/Laplace/main/avatar.jpg" width="40" height="40" alt="Laplace" loading="eager" draggable="false">
-    <span class="name">LAPLACE</span>
-    <nav class="links" aria-label="Links">
-      <a href="https://github.com/l2place" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://discord.com/users/567998036010336267" target="_blank" rel="noopener noreferrer">Discord</a>
-      <a href="https://github.com/l2place?tab=repositories" target="_blank" rel="noopener noreferrer">Projects</a>
-    </nav>
-  </header>
-
-  <div class="stage" id="stage">
-    <canvas id="drum"></canvas>
+  <div class="scene" aria-hidden="true">
+    <div class="scene-bg"></div>
+    <div class="scene-grade"></div>
+    <div class="scene-mist"></div>
+    <div class="scene-grain"></div>
   </div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <script type="module">
-    // ------------------------------------------------------------------
-    // Data
-    // ------------------------------------------------------------------
-    // FILL: replace these 12 placeholder entries with Laplace's real projects: name, year, and GitHub repo or live URL.
-    const PROJECTS = [
-      { title: 'Project One', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Two', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Three', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Four', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Five', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Six', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Seven', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Eight', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Nine', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Ten', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Eleven', year: '2026', href: 'https://github.com/l2place' },
-      { title: 'Project Twelve', year: '2026', href: 'https://github.com/l2place' }
-    ];
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="./" aria-label="Laplace home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 5v22h21M15 5v14h13" stroke="currentColor" stroke-width="2"/></svg>
+        <span>LAPLACE</span>
+        <small>/ PROFILE</small>
+      </a>
+      <div class="tools">
+        <button class="motion" id="motion-toggle" type="button" aria-pressed="true" title="Pause animations">
+          <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4v8M11 4v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 7 5-7 5z" fill="currentColor"/></svg>
+          <span>Motion on</span>
+        </button>
+      </div>
+    </header>
 
-    // FILL: public URL of the 3312 × 2480 cover sheet (12 square project screenshots, 4 × 3 grid, PNG or JPG).
-    // While empty, every cover is drawn as a flat #1E1E25 square.
-    const COVER_SHEET_URL = '';
+    <main id="main">
+      <section class="hero" aria-labelledby="profile-name">
+        <p class="eyebrow">Personal index</p>
+        <h1 id="profile-name">Laplace<span>.</span></h1>
+        <div class="who">
+          <img class="avatar" src="avatar.jpg" width="64" height="64" alt="Laplace's illustrated avatar" fetchpriority="high">
+          <div class="who-copy">
+            <p class="handle">@l2place</p>
+            <p class="tagline">Projects, profiles, and a place to connect.</p>
+          </div>
+        </div>
+      </section>
 
-    // Cover slot i (0..11) shows this tile number (1..12), top to bottom.
-    const TILE_BY_COVER = [2, 1, 4, 3, 5, 6, 7, 8, 9, 10, 11, 12];
+      <section class="links-wrap" aria-labelledby="links-title">
+        <div class="links-head">
+          <h2 id="links-title">Find me</h2>
+          <span>02 channels</span>
+        </div>
+        <nav class="links" aria-label="Find me online">
+          <a class="card" href="https://github.com/l2place" target="_blank" rel="noopener noreferrer">
+            <span class="card-top">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.4c0-1 .1-1.4-.5-2 3.1-.3 6.3-1.5 6.3-7A5.4 5.4 0 0 0 19.3 6a5 5 0 0 0-.2-3.6S17.9 2 15 3.8a13 13 0 0 0-6 0C6.1 2 4.9 2.4 4.9 2.4A5 5 0 0 0 4.7 6a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.2 6.6 6.3 7-.6.5-.5 1.2-.5 2V22"/></svg></span>
+              <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
+            </span>
+            <span class="card-copy">
+              <span class="label">GitHub</span>
+              <span class="sub">@l2place</span>
+            </span>
+            <span class="sr-only">Opens in a new tab</span>
+          </a>
 
-    // ------------------------------------------------------------------
-    // Constants
-    // ------------------------------------------------------------------
-    const R = 698;              // drum radius, design px
-    const VIEW = 1510;          // eye distance from the front-most point, design px
-    const SIZE = 282;           // cover edge, design px
-    const HALF = SIZE / 2;
-    const STEP = 30;            // degrees between covers
-    const REST = 34.35;         // rest angle, degrees
-    const OMEGA = 8.5;          // spring frequency, rad/s
-    const WHEEL_BASE = 329;     // px of wheel travel per cover at k = 1
-    const COLS = [0, 830, 1651, 2480, 3312];
-    const ROWS = [0, 823, 1645, 2480];
-    const CROP = 10;
-    const FLAT = [0.118, 0.118, 0.145];
-    const BG = [11 / 255, 11 / 255, 14 / 255];
-    const QUAD = new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]);
+          <a class="card" href="https://discord.com/users/567998036010336267" target="_blank" rel="noopener noreferrer">
+            <span class="card-top">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-4 2-2 12 5 2 2-3m7-13 4 2 2 12-5 2-2-3M8 6a16 16 0 0 1 8 0M6 16a13 13 0 0 0 12 0"/><ellipse cx="8" cy="12" rx="1" ry="1.5" fill="currentColor" stroke="none"/><ellipse cx="16" cy="12" rx="1" ry="1.5" fill="currentColor" stroke="none"/></svg></span>
+              <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span>
+            </span>
+            <span class="card-copy">
+              <span class="label">Discord</span>
+              <span class="sub">Direct message</span>
+            </span>
+            <span class="sr-only">Opens in a new tab</span>
+          </a>
+        </nav>
+      </section>
 
-    const root = document.documentElement;
-    const canvas = document.getElementById('drum');
-    const stage = document.getElementById('stage');
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    setTimeout(() => root.classList.add('ready'), 1500);
+      <section class="activity" id="activity" aria-label="Site activity" hidden>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="live-label">Live</span>
+        <span class="stat"><strong id="live-visits">—</strong><span>visits</span></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="stat"><strong id="live-online">—</strong><span>online</span></span>
+      </section>
+    </main>
 
-    // Seam-aware texture coordinates for tiles 1..12.
-    const TILE_UV = [];
-    for (let t = 1; t <= 12; t++) {
-      const col = (t - 1) % 4;
-      const row = Math.floor((t - 1) / 4);
-      TILE_UV[t] = {
-        u0: (COLS[col] + CROP) / 3312,
-        u1: (COLS[col + 1] - CROP) / 3312,
-        v0: (ROWS[row] + CROP) / 2480,
-        v1: (ROWS[row + 1] - CROP) / 2480
-      };
-    }
+    <footer>
+      <span>© 2026 Laplace</span>
+      <span class="motto" aria-hidden="true">Ink · Signal · Noise</span>
+      <a href="https://github.com/l2place/l2place.github.io" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+    </footer>
+  </div>
+  <span class="side-caption" aria-hidden="true">LAPLACE — PERSONAL INDEX — MMXXVI</span>
 
-    // ------------------------------------------------------------------
-    // State
-    // ------------------------------------------------------------------
-    let k = 1, cx = 0, cy = 0, stageW = 1, stageH = 1, dpr = 1;
-    let gl = null;
-    let useCSS = false;
-    let proj = null;
-    let sheetURLAtLoad = '';
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+      var preference = null;
+      try { preference = localStorage.getItem('laplace-motion'); } catch (e) {}
 
-    let drumAngle = REST;
-    let targetAngle = REST;
-    let velocity = 0;
-    let dragging = false;
-    let pointerId = null;
-    let startedOnStage = false;
-    let startedOnCanvas = false;
-    let startY = 0;
-    let startX = 0;
-    let startAngle = REST;
-    let lastAngle = REST;
-    let lastMoveTs = 0;
-    let smoothedVelocity = 0;
-    let dragDistance = 0;
-    let suppressClick = false;
-    let ready = false;
-    let rafId = 0;
-    let lastTs = null;
-    let needsDraw = true;
-
-    // GL resources
-    let prog = null, quadBuf = null;
-    let locMVP, locRect, locUV, locUseTex, locColor, locTex;
-    let sheetTex = null;
-    let captionInfo = [];
-    let captionsReady = false;
-
-    // CSS fallback resources
-    let cssRoot = null, cssRot = null, cssCovers = [];
-
-    const rad = d => d * Math.PI / 180;
-
-    // ------------------------------------------------------------------
-    // Layout
-    // ------------------------------------------------------------------
-    function readLayout() {
-      const W = innerWidth;
-      const H = innerHeight;
-      const compact = W < 820 && H > W;
-      const nextDpr = Math.min(devicePixelRatio || 1, 2);
-      const stageTop = compact ? 92 : 0;
-      const nextStageW = W;
-      const nextStageH = H - stageTop;
-      let nextK, nextCx, nextCy;
-      if (compact) {
-        nextK = Math.min((H - 92) / 900, (W * 0.64) / SIZE);
-        nextCx = W * 0.5;
-        nextCy = nextStageH * 0.5;
-      } else {
-        nextK = Math.min(H / 900, (W * 0.30) / SIZE);
-        nextCx = W * 0.7076;
-        nextCy = H * 0.5;
+      function motionOn() {
+        return preference === 'on' || (preference !== 'off' && !motionQuery.matches);
       }
-      return { compact, dpr: nextDpr, stageTop, stageW: nextStageW, stageH: nextStageH, k: nextK, cx: nextCx, cy: nextCy };
-    }
 
-    function sheetWidthFor(kNow, dprNow) {
-      const raw = SIZE * kNow * dprNow * 4 * 1.25;
-      return Math.min(3312, Math.max(1600, Math.ceil(raw / 200) * 200));
-    }
-
-    function resizerURL(width) {
-      if (!COVER_SHEET_URL) return '';
-      return 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(COVER_SHEET_URL) + '&w=' + width + '&q=85';
-    }
-
-    function applyLayout() {
-      const l = readLayout();
-      k = l.k; cx = l.cx; cy = l.cy; stageW = l.stageW; stageH = l.stageH; dpr = l.dpr;
-      root.classList.toggle('compact', l.compact);
-      stage.style.top = l.stageTop + 'px';
-      if (gl) {
-        canvas.width = Math.max(1, Math.round(stageW * dpr));
-        canvas.height = Math.max(1, Math.round(stageH * dpr));
-        proj = makeProjection();
-      } else if (useCSS) {
-        cssApplyLayout();
-      }
-      needsDraw = true;
-    }
-
-    function makeProjection() {
-      const f = VIEW;
-      const A = (2 * k * f) / stageW;
-      const B = (-2 * k * f) / stageH;
-      const offX = (2 * cx) / stageW - 1;
-      const offY = 1 - (2 * cy) / stageH;
-      const near = 1;
-      const far = 3200;
-      const a = (far + near) / (far - near);
-      const b = (-2 * near * far) / (far - near);
-      return new Float32Array([
-        A, 0, 0, 0,
-        0, B, 0, 0,
-        -offX, -offY, -a, -1,
-        offX * f, offY * f, a * f + b, f
-      ]);
-    }
-
-    function modelMatrix(theta) {
-      const c = Math.cos(theta);
-      const s = Math.sin(theta);
-      return new Float32Array([
-        1, 0, 0, 0,
-        0, c, s, 0,
-        0, 0, 1, 0,
-        0, -R * s, R * c - R, 1
-      ]);
-    }
-
-    function multiply(a, b) {
-      const out = new Float32Array(16);
-      for (let col = 0; col < 4; col++) {
-        for (let row = 0; row < 4; row++) {
-          let sum = 0;
-          for (let i = 0; i < 4; i++) sum += a[i * 4 + row] * b[col * 4 + i];
-          out[col * 4 + row] = sum;
+      function applyMotion() {
+        var on = motionOn();
+        root.dataset.motion = on ? 'on' : 'off';
+        var btn = document.getElementById('motion-toggle');
+        if (btn) {
+          btn.setAttribute('aria-pressed', String(on));
+          btn.title = on ? 'Pause animations' : 'Enable animations';
+          var label = btn.querySelector('span');
+          if (label) label.textContent = on ? 'Motion on' : 'Enable motion';
         }
+        window.dispatchEvent(new Event('laplace:motionchange'));
       }
-      return out;
-    }
 
-    function isBack(theta) {
-      return Math.cos(theta) * (VIEW + R) <= R;
-    }
-
-    // ------------------------------------------------------------------
-    // WebGL2 renderer
-    // ------------------------------------------------------------------
-    function compile(type, src) {
-      const sh = gl.createShader(type);
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-        gl.deleteShader(sh);
-        return null;
+      var toggle = document.getElementById('motion-toggle');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          preference = motionOn() ? 'off' : 'on';
+          try { localStorage.setItem('laplace-motion', preference); } catch (e) {}
+          applyMotion();
+        });
       }
-      return sh;
-    }
+      if (motionQuery.addEventListener) motionQuery.addEventListener('change', applyMotion);
+      applyMotion();
 
-    function initGL() {
-      const context = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true });
-      if (!context) return null;
-      gl = context;
-      const vs = compile(gl.VERTEX_SHADER, `#version 300 es
-        layout(location = 0) in vec2 aPos;
-        uniform mat4 uMVP;
-        uniform vec4 uRect;
-        uniform vec4 uUV;
-        out vec2 vUV;
-        void main() {
-          vec2 local = uRect.xy + aPos * uRect.zw;
-          gl_Position = uMVP * vec4(local, 0.0, 1.0);
-          vUV = mix(uUV.xy, uUV.zw, aPos);
-        }`);
-      const fs = compile(gl.FRAGMENT_SHADER, `#version 300 es
-        precision highp float;
-        in vec2 vUV;
-        uniform sampler2D uTex;
-        uniform float uUseTex;
-        uniform vec3 uColor;
-        out vec4 outColor;
-        void main() {
-          if (uUseTex > 0.5) {
-            outColor = texture(uTex, vUV);
-          } else {
-            outColor = vec4(uColor, 1.0);
-          }
-        }`);
-      if (!vs || !fs) return null;
-      prog = gl.createProgram();
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        gl = null;
-        return null;
-      }
-      gl.useProgram(prog);
-      locMVP = gl.getUniformLocation(prog, 'uMVP');
-      locRect = gl.getUniformLocation(prog, 'uRect');
-      locUV = gl.getUniformLocation(prog, 'uUV');
-      locUseTex = gl.getUniformLocation(prog, 'uUseTex');
-      locColor = gl.getUniformLocation(prog, 'uColor');
-      locTex = gl.getUniformLocation(prog, 'uTex');
-      gl.uniform1i(locTex, 0);
+      /* Card spotlight, tilt and tap ripple */
+      (function () {
+        var fine = matchMedia('(hover: hover) and (pointer: fine)');
+        var cards = document.querySelectorAll('.card');
+        cards.forEach(function (card) {
+          var reset = function () {
+            ['--mx', '--my', '--tilt-x', '--tilt-y'].forEach(function (key) { card.style.removeProperty(key); });
+          };
+          card.addEventListener('pointermove', function (event) {
+            if (!motionOn() || !fine.matches) return;
+            var rect = card.getBoundingClientRect();
+            var x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+            var y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+            card.style.setProperty('--mx', (x * 100) + '%');
+            card.style.setProperty('--my', (y * 100) + '%');
+            card.style.setProperty('--tilt-y', ((x - 0.5) * 7) + 'deg');
+            card.style.setProperty('--tilt-x', ((y - 0.5) * -5) + 'deg');
+          }, { passive: true });
+          card.addEventListener('pointerdown', function (event) {
+            if (!motionOn()) return;
+            var rect = card.getBoundingClientRect();
+            var ripple = document.createElement('span');
+            ripple.className = 'ripple';
+            ripple.setAttribute('aria-hidden', 'true');
+            ripple.style.left = (event.clientX - rect.left) + 'px';
+            ripple.style.top = (event.clientY - rect.top) + 'px';
+            card.appendChild(ripple);
+            ripple.addEventListener('animationend', function () { ripple.remove(); }, { once: true });
+            setTimeout(function () { ripple.remove(); }, 900);
+          }, { passive: true });
+          card.addEventListener('pointerleave', reset);
+          card.addEventListener('pointercancel', reset);
+          window.addEventListener('laplace:motionchange', reset);
+        });
+      })();
 
-      quadBuf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, QUAD, gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0);
-      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      return gl;
-    }
+      /* Drifting particles, streaks and pointer ripples */
+      (function () {
+        var canvas = document.getElementById('particles');
+        var ctx = canvas && canvas.getContext('2d');
+        if (!ctx) return;
+        var fine = matchMedia('(pointer: fine)');
+        var pointer = { x: 0, y: 0, active: false, sceneX: 0, sceneY: 0 };
+        var particles = [], ripples = [], streaks = [];
+        var width = 0, height = 0, frame = null, previous = 0, elapsed = 0, nextStreak = 1.5;
+        var rand = function (min, max) { return min + Math.random() * (max - min); };
+        var enabled = function () { return motionOn() && !document.hidden; };
 
-    function finishTexture(anisotropyExt) {
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      if (anisotropyExt) {
-        const max = gl.getParameter(anisotropyExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1;
-        gl.texParameterf(gl.TEXTURE_2D, anisotropyExt.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, max));
-      }
-      gl.generateMipmap(gl.TEXTURE_2D);
-    }
+        var sprite = document.createElement('canvas');
+        sprite.width = sprite.height = 64;
+        var brush = sprite.getContext('2d');
+        var glow = brush.createRadialGradient(32, 32, 0, 32, 32, 32);
+        glow.addColorStop(0, 'rgba(228,246,252,1)');
+        glow.addColorStop(.13, 'rgba(196,234,246,.8)');
+        glow.addColorStop(.38, 'rgba(127,212,236,.2)');
+        glow.addColorStop(1, 'rgba(127,212,236,0)');
+        brush.fillStyle = glow;
+        brush.fillRect(0, 0, 64, 64);
 
-    function loadSheet() {
-      if (!gl || !sheetURLAtLoad) return;
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        if (!gl) return;
-        const aniso = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
-        const tex = gl.createTexture();
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        finishTexture(aniso);
-        sheetTex = tex;
-        needsDraw = true;
-        requestTick();
-      };
-      img.onerror = () => { /* flat placeholder squares stay in place */ };
-      img.src = sheetURLAtLoad;
-    }
-
-    const CAPTION_SCALE = 4;
-    const CAPTION_FONT = 9.3;     // design px
-    const CAPTION_PAD = 4;        // design px of transparent bleed
-
-    function buildCaptionTextures() {
-      if (!gl || captionsReady) return;
-      const fontPx = CAPTION_FONT * CAPTION_SCALE;
-      const padPx = CAPTION_PAD * CAPTION_SCALE;
-      const spacing = 0.01 * fontPx;
-      const font = `400 ${fontPx}px Inter, system-ui, sans-serif`;
-      const aniso = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
-      const measureCanvas = document.createElement('canvas');
-      const measureCtx = measureCanvas.getContext('2d');
-      measureCtx.font = font;
-      if ('letterSpacing' in measureCtx) measureCtx.letterSpacing = `${spacing}px`;
-
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-
-      for (let tile = 1; tile <= 12; tile++) {
-        const project = PROJECTS[tile - 1];
-        const text = `${project.title} — ${project.year}`;
-        const advance = measureCtx.measureText(text).width;
-        const cw = Math.ceil(advance) + padPx * 2;
-        const ch = Math.ceil(fontPx) + padPx * 2;
-        const sc = document.createElement('canvas');
-        sc.width = cw;
-        sc.height = ch;
-        const ctx = sc.getContext('2d');
-        ctx.font = font;
-        if ('letterSpacing' in ctx) ctx.letterSpacing = `${spacing}px`;
-        ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = '#8C887F';
-        ctx.fillText(text, padPx, padPx + 0.865 * fontPx);
-
-        const tex = gl.createTexture();
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sc);
-        finishTexture(aniso);
-        captionInfo[tile] = {
-          tex,
-          left: -HALF - 11 - CAPTION_PAD,
-          top: HALF + 9 - CAPTION_PAD,
-          width: cw / CAPTION_SCALE,
-          height: ch / CAPTION_SCALE
-        };
-      }
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-      captionsReady = true;
-      needsDraw = true;
-      requestTick();
-    }
-
-    function requestCaptions() {
-      if (!gl) return;
-      const run = () => buildCaptionTextures();
-      if (document.fonts && document.fonts.load) {
-        document.fonts.load('400 37.2px Inter').then(() => document.fonts.load('400 37.2px Montserrat')).catch(() => {}).then(run);
-      } else {
-        run();
-      }
-    }
-
-    function glDraw() {
-      if (!gl || !proj) return;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(BG[0], BG[1], BG[2], 1);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.useProgram(prog);
-      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-      gl.enableVertexAttribArray(0);
-      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      gl.activeTexture(gl.TEXTURE0);
-
-      gl.enable(gl.DEPTH_TEST);
-      gl.depthFunc(gl.LESS);
-      gl.depthMask(true);
-      gl.disable(gl.BLEND);
-      gl.disable(gl.CULL_FACE);
-
-      const computed = [];
-      for (let i = 0; i < 12; i++) {
-        const theta = rad(drumAngle - STEP * i);
-        const tile = TILE_BY_COVER[i];
-        const mvp = multiply(proj, modelMatrix(theta));
-        const back = isBack(theta);
-        const uv = TILE_UV[tile];
-        computed.push({ mvp, tile, back, theta });
-
-        gl.uniformMatrix4fv(locMVP, false, mvp);
-        gl.uniform4f(locRect, -HALF, -HALF, SIZE, SIZE);
-        if (sheetTex) {
-          gl.uniform1f(locUseTex, 1);
-          gl.bindTexture(gl.TEXTURE_2D, sheetTex);
-          if (back) gl.uniform4f(locUV, uv.u0, uv.v1, uv.u1, uv.v0);
-          else gl.uniform4f(locUV, uv.u0, uv.v0, uv.u1, uv.v1);
-        } else {
-          gl.uniform1f(locUseTex, 0);
-          gl.uniform3f(locColor, FLAT[0], FLAT[1], FLAT[2]);
-          gl.uniform4f(locUV, 0, 0, 1, 1);
+        function makeParticle() {
+          var depth = rand(.3, 1);
+          return {
+            x: rand(0, width), y: rand(0, height), depth: depth,
+            speed: 18 + depth * 35, size: 6 + depth * 10,
+            phase: rand(0, Math.PI * 2), drift: rand(-11, 11)
+          };
         }
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      }
-
-      if (captionsReady) {
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        gl.depthMask(false);
-        for (const item of computed) {
-          if (item.back) continue;
-          const info = captionInfo[item.tile];
-          if (!info) continue;
-          gl.uniformMatrix4fv(locMVP, false, item.mvp);
-          gl.uniform4f(locRect, info.left, info.top, info.width, info.height);
-          gl.uniform4f(locUV, 0, 0, 1, 1);
-          gl.uniform1f(locUseTex, 1);
-          gl.bindTexture(gl.TEXTURE_2D, info.tex);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        function resize() {
+          width = innerWidth; height = innerHeight;
+          var dpr = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var count = Math.min(90, Math.max(32, Math.round(width * height / 14500)));
+          particles.length = 0;
+          for (var i = 0; i < count; i++) particles.push(makeParticle());
+          render(0);
         }
-        gl.depthMask(true);
-        gl.disable(gl.BLEND);
-      }
-    }
-
-    // ------------------------------------------------------------------
-    // CSS 3D fallback
-    // ------------------------------------------------------------------
-    function buildCSSDrum() {
-      const drumRoot = document.createElement('div');
-      drumRoot.className = 'drum-root';
-      const rot = document.createElement('div');
-      rot.className = 'drum-rot';
-      drumRoot.appendChild(rot);
-      for (let i = 0; i < 12; i++) {
-        const tile = TILE_BY_COVER[i];
-        const project = PROJECTS[tile - 1];
-        const cover = document.createElement('div');
-        cover.className = 'cover';
-        const front = document.createElement('a');
-        front.className = 'face front';
-        front.href = project.href;
-        front.target = '_blank';
-        front.rel = 'noopener noreferrer';
-        const cap = document.createElement('span');
-        cap.className = 'cap';
-        cap.textContent = `${project.title} — ${project.year}`;
-        front.appendChild(cap);
-        const back = document.createElement('div');
-        back.className = 'face back';
-        back.setAttribute('aria-hidden', 'true');
-        cover.append(front, back);
-        rot.appendChild(cover);
-        cssCovers.push({ cover, front, back, cap, tile });
-      }
-      stage.innerHTML = '';
-      stage.appendChild(drumRoot);
-      cssRoot = drumRoot;
-      cssRot = rot;
-    }
-
-    function applyFaceBackground(face, tile) {
-      if (!sheetURLAtLoad) {
-        face.style.backgroundImage = 'none';
-        face.style.backgroundColor = '#1E1E25';
-        return;
-      }
-      const col = (tile - 1) % 4;
-      const row = Math.floor((tile - 1) / 4);
-      const x0 = COLS[col] + CROP;
-      const x1 = COLS[col + 1] - CROP;
-      const y0 = ROWS[row] + CROP;
-      const y1 = ROWS[row + 1] - CROP;
-      const coverSize = SIZE * k;
-      const sx = coverSize / (x1 - x0);
-      const sy = coverSize / (y1 - y0);
-      face.style.backgroundImage = `url("${sheetURLAtLoad}")`;
-      face.style.backgroundSize = `${3312 * sx}px ${2480 * sy}px`;
-      face.style.backgroundPosition = `${-x0 * sx}px ${-y0 * sy}px`;
-      face.style.backgroundColor = 'transparent';
-    }
-
-    function cssApplyLayout() {
-      if (!cssRoot) return;
-      cssRoot.style.left = `${cx}px`;
-      cssRoot.style.top = `${cy}px`;
-      cssRoot.style.perspective = `${VIEW * k}px`;
-      const coverSize = SIZE * k;
-      for (let i = 0; i < cssCovers.length; i++) {
-        const item = cssCovers[i];
-        item.cover.style.width = `${coverSize}px`;
-        item.cover.style.height = `${coverSize}px`;
-        item.cover.style.left = `${-coverSize / 2}px`;
-        item.cover.style.top = `${-coverSize / 2}px`;
-        item.cover.style.transform = `rotateX(${-STEP * i}deg) translateZ(${R * k}px)`;
-        applyFaceBackground(item.front, item.tile);
-        applyFaceBackground(item.back, item.tile);
-        item.cap.style.left = `${-11 * k}px`;
-        item.cap.style.top = `${coverSize + 9 * k}px`;
-        item.cap.style.fontSize = `${9.3 * k}px`;
-      }
-      cssRender();
-    }
-
-    function cssRender() {
-      if (!cssRot) return;
-      cssRot.style.transform = `translateZ(${-R * k}px) rotateX(${drumAngle}deg)`;
-    }
-
-    // ------------------------------------------------------------------
-    // Frame loop
-    // ------------------------------------------------------------------
-    function requestTick() {
-      if (!rafId) rafId = requestAnimationFrame(frame);
-    }
-
-    function frame(ts) {
-      rafId = 0;
-      if (!ready) {
-        ready = true;
-        root.classList.add('ready');
-      }
-      const prev = lastTs;
-      lastTs = ts;
-      const dt = prev === null ? 0 : Math.min((ts - prev) / 1000, 0.064);
-      const rm = reducedMotion.matches;
-      let moved = false;
-
-      if (!dragging) {
-        if (rm) {
-          if (drumAngle !== targetAngle) {
-            drumAngle = targetAngle;
-            velocity = 0;
-            moved = true;
-          }
-        } else {
-          const dist = targetAngle - drumAngle;
-          if (Math.abs(dist) < 0.0005 && Math.abs(velocity) < 0.01) {
-            if (drumAngle !== targetAngle || velocity !== 0) {
-              drumAngle = targetAngle;
-              velocity = 0;
-              moved = true;
+        function render(dt) {
+          elapsed += dt;
+          ctx.clearRect(0, 0, width, height);
+          var targetX = pointer.active && fine.matches ? (pointer.x / width - .5) * -22 : 0;
+          var targetY = pointer.active && fine.matches ? (pointer.y / height - .5) * -16 : 0;
+          var easing = 1 - Math.exp(-dt * 4);
+          pointer.sceneX += (targetX - pointer.sceneX) * easing;
+          pointer.sceneY += (targetY - pointer.sceneY) * easing;
+          root.style.setProperty('--scene-x', pointer.sceneX.toFixed(2) + 'px');
+          root.style.setProperty('--scene-y', pointer.sceneY.toFixed(2) + 'px');
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.y -= p.speed * dt;
+            p.x += (p.drift + Math.sin(elapsed * .65 + p.phase) * 14) * dt;
+            var proximity = 0;
+            if (pointer.active) {
+              var dx = p.x - pointer.x, dy = p.y - pointer.y;
+              var distance = Math.hypot(dx, dy);
+              if (distance < 170 && distance > 1) {
+                proximity = 1 - distance / 170;
+                p.x += (dx / distance - dy / distance * .3) * proximity * 100 * dt;
+                p.y += dy / distance * proximity * 70 * dt;
+              }
             }
-          } else if (dt > 0) {
-            const steps = Math.max(1, Math.ceil(dt / 0.004));
-            const h = dt / steps;
-            for (let s = 0; s < steps; s++) {
-              const accel = OMEGA * OMEGA * (targetAngle - drumAngle) - 2 * OMEGA * velocity;
-              velocity += accel * h;
-              drumAngle += velocity * h;
-            }
-            moved = true;
-            if (Math.abs(targetAngle - drumAngle) < 0.0005 && Math.abs(velocity) < 0.01) {
-              drumAngle = targetAngle;
-              velocity = 0;
-            }
+            if (p.y < -24) { p.y = height + 24; p.x = rand(0, width); }
+            if (p.x < -24) p.x = width + 24;
+            if (p.x > width + 24) p.x = -24;
+            ctx.globalAlpha = Math.min(.85, .24 + p.depth * .3 + Math.sin(elapsed * 1.6 + p.phase) * .12 + proximity * .35);
+            var size = p.size + proximity * 9;
+            ctx.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
           }
+          if (dt && elapsed > nextStreak) {
+            streaks.push({ x: rand(width * .15, width * .95), y: rand(-80, height * .3), life: 0, duration: 1.15 });
+            nextStreak = elapsed + rand(3.2, 5.5);
+          }
+          ctx.lineWidth = 1;
+          for (var s = streaks.length - 1; s >= 0; s--) {
+            var st = streaks[s];
+            st.life += dt;
+            if (st.life > st.duration) { streaks.splice(s, 1); continue; }
+            var sx = st.x - st.life * 300, sy = st.y + st.life * 200;
+            var tail = ctx.createLinearGradient(sx, sy, sx + 95, sy - 63);
+            tail.addColorStop(0, '#cdeef9'); tail.addColorStop(1, '#cdeef900');
+            ctx.globalAlpha = Math.sin(st.life / st.duration * Math.PI) * .45;
+            ctx.strokeStyle = tail;
+            ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 95, sy - 63); ctx.stroke();
+          }
+          for (var r = ripples.length - 1; r >= 0; r--) {
+            var rp = ripples[r];
+            rp.life += dt;
+            if (rp.life > 1) { ripples.splice(r, 1); continue; }
+            ctx.globalAlpha = (1 - rp.life) * .35;
+            ctx.strokeStyle = '#cdeef9'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.arc(rp.x, rp.y, 8 + rp.life * 110, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
         }
-      }
-
-      if (moved || needsDraw) {
-        if (useCSS) cssRender();
-        else glDraw();
-        needsDraw = false;
-      }
-
-      const still = !dragging && !rm &&
-        (Math.abs(targetAngle - drumAngle) >= 0.0005 || Math.abs(velocity) >= 0.01);
-      if (still) {
-        rafId = requestAnimationFrame(frame);
-      } else {
-        lastTs = null;
-      }
-    }
-
-    // ------------------------------------------------------------------
-    // Input
-    // ------------------------------------------------------------------
-    function degreesPerPixel() {
-      return STEP / (WHEEL_BASE * k);
-    }
-
-    function moveTarget(delta) {
-      targetAngle += delta;
-      if (reducedMotion.matches) {
-        drumAngle = targetAngle;
-        velocity = 0;
-      }
-      needsDraw = true;
-      requestTick();
-    }
-
-    window.addEventListener('wheel', event => {
-      event.preventDefault();
-      if (dragging) return;
-      let delta = event.deltaY;
-      if (event.deltaMode === 1) delta *= 16;
-      else if (event.deltaMode === 2) delta *= innerHeight;
-      moveTarget(delta * degreesPerPixel());
-    }, { passive: false });
-
-    window.addEventListener('keydown', event => {
-      let delta = 0;
-      if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ' || event.key === 'Spacebar') delta = STEP;
-      else if (event.key === 'ArrowUp' || event.key === 'PageUp') delta = -STEP;
-      else return;
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      event.preventDefault();
-      moveTarget(delta);
-    });
-
-    function projectPoints(theta) {
-      const c = Math.cos(theta);
-      const s = Math.sin(theta);
-      return [[-HALF, -HALF], [HALF, -HALF], [HALF, HALF], [-HALF, HALF]].map(([x, y]) => {
-        const Y = y * c - R * s;
-        const Z = y * s + R * c - R;
-        const w = (VIEW - Z) / VIEW;
-        return [cx + (k * x) / w, cy + (k * Y) / w];
-      });
-    }
-
-    function insideQuad(px, py, pts) {
-      let inside = false;
-      for (let i = 0, j = 3; i < 4; j = i++) {
-        const xi = pts[i][0], yi = pts[i][1];
-        const xj = pts[j][0], yj = pts[j][1];
-        const cross = (yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
-        if (cross) inside = !inside;
-      }
-      return inside;
-    }
-
-    function hitCover(clientX, clientY) {
-      const rect = canvas.getBoundingClientRect();
-      const px = clientX - rect.left;
-      const py = clientY - rect.top;
-      let best = -1;
-      let bestDepth = Infinity;
-      for (let i = 0; i < 12; i++) {
-        const theta = rad(drumAngle - STEP * i);
-        if (Math.cos(theta) <= 0.05) continue;
-        if (!insideQuad(px, py, projectPoints(theta))) continue;
-        const depth = VIEW - (R * Math.cos(theta) - R);
-        if (depth < bestDepth) {
-          bestDepth = depth;
-          best = i;
+        function animate(now) {
+          frame = null;
+          if (!enabled()) return;
+          var dt = previous ? Math.min((now - previous) / 1000, .05) : 0;
+          previous = now;
+          render(dt);
+          frame = requestAnimationFrame(animate);
         }
-      }
-      return best;
-    }
+        function sync() {
+          if (frame !== null) cancelAnimationFrame(frame);
+          frame = null;
+          previous = 0;
+          if (enabled()) frame = requestAnimationFrame(animate);
+          else { ripples.length = 0; streaks.length = 0; render(0); }
+        }
+        window.addEventListener('pointermove', function (event) {
+          pointer.x = event.clientX; pointer.y = event.clientY; pointer.active = true;
+        }, { passive: true });
+        root.addEventListener('pointerleave', function () { pointer.active = false; });
+        window.addEventListener('pointerup', function (event) { if (event.pointerType !== 'mouse') pointer.active = false; }, { passive: true });
+        window.addEventListener('pointercancel', function () { pointer.active = false; }, { passive: true });
+        window.addEventListener('pointerdown', function (event) {
+          if (enabled()) {
+            ripples.push({ x: event.clientX, y: event.clientY, life: 0 });
+            if (ripples.length > 4) ripples.shift();
+          }
+        }, { passive: true });
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 100);
+        });
+        window.addEventListener('laplace:motionchange', sync);
+        document.addEventListener('visibilitychange', sync);
+        window.addEventListener('pagehide', function () {
+          if (frame !== null) cancelAnimationFrame(frame);
+          frame = null;
+        });
+        window.addEventListener('pageshow', function (event) { if (event.persisted) sync(); });
+        resize();
+        sync();
+      })();
 
-    function openProject(coverIndex) {
-      const project = PROJECTS[TILE_BY_COVER[coverIndex] - 1];
-      const a = document.createElement('a');
-      a.href = project.href;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
-    function updateHover(event) {
-      if (useCSS || !gl) return;
-      if (event.pointerType && event.pointerType !== 'mouse') {
-        canvas.style.cursor = 'default';
-        return;
-      }
-      canvas.style.cursor = hitCover(event.clientX, event.clientY) >= 0 ? 'pointer' : 'default';
-    }
-
-    window.addEventListener('pointerdown', event => {
-      if (dragging) return;
-      if (event.pointerType === 'mouse' && event.button !== 0) return;
-      if (event.isPrimary === false) return;
-      const target = event.target;
-      if (target && target.closest && target.closest('a')) return;
-      suppressClick = false;
-      dragging = true;
-      pointerId = event.pointerId;
-      startedOnStage = stage.contains(target);
-      startedOnCanvas = target === canvas;
-      startY = event.clientY;
-      startX = event.clientX;
-      startAngle = drumAngle;
-      lastAngle = drumAngle;
-      lastMoveTs = performance.now();
-      smoothedVelocity = 0;
-      dragDistance = 0;
-      targetAngle = drumAngle;
-      velocity = 0;
-      try { stage.setPointerCapture(event.pointerId); } catch (e) {}
-    });
-
-    window.addEventListener('pointermove', event => {
-      if (dragging && event.pointerId === pointerId) {
-        const now = performance.now();
-        const dpp = degreesPerPixel();
-        drumAngle = startAngle - (event.clientY - startY) * dpp;
-        targetAngle = drumAngle;
-        const sampleDt = Math.max(1, now - lastMoveTs) / 1000;
-        const sampleVelocity = (drumAngle - lastAngle) / sampleDt;
-        smoothedVelocity = 0.7 * sampleVelocity + 0.3 * smoothedVelocity;
-        lastAngle = drumAngle;
-        lastMoveTs = now;
-        dragDistance = Math.max(dragDistance, Math.hypot(event.clientX - startX, event.clientY - startY));
-        needsDraw = true;
-        requestTick();
-      } else {
-        updateHover(event);
-      }
-    }, { passive: true });
-
-    function endDrag(event) {
-      if (!dragging || event.pointerId !== pointerId) return;
-      const wasClick = dragDistance <= 6;
-      const now = performance.now();
-      const recent = now - lastMoveTs < 90;
-      dragging = false;
-      pointerId = null;
-      if (event.type === 'pointerup' && !reducedMotion.matches && recent && dragDistance > 0) {
-        velocity = smoothedVelocity;
-        targetAngle = drumAngle + velocity * 2 / OMEGA;
-      } else {
-        velocity = 0;
-        targetAngle = drumAngle;
-      }
-      if (dragDistance > 6) suppressClick = true;
-      if (wasClick && startedOnCanvas && !useCSS && event.type === 'pointerup') {
-        const hit = hitCover(event.clientX, event.clientY);
-        if (hit >= 0) openProject(hit);
-      }
-      if (useCSS) updateHover(event);
-      requestTick();
-    }
-
-    window.addEventListener('pointerup', endDrag);
-    window.addEventListener('pointercancel', endDrag);
-    document.documentElement.addEventListener('pointerleave', () => {
-      if (!useCSS) canvas.style.cursor = 'default';
-    });
-
-    // Drags must never trigger a native link activation (CSS fallback faces).
-    window.addEventListener('click', event => {
-      if (suppressClick) {
-        event.preventDefault();
-        event.stopPropagation();
-        suppressClick = false;
-      }
-    }, true);
-
-    // ------------------------------------------------------------------
-    // Boot
-    // ------------------------------------------------------------------
-    window.addEventListener('resize', () => {
-      applyLayout();
-      requestTick();
-    });
-
-    reducedMotion.addEventListener('change', () => {
-      velocity = 0;
-      if (reducedMotion.matches) {
-        drumAngle = targetAngle;
-      }
-      needsDraw = true;
-      requestTick();
-    });
-
-    function init() {
-      const first = readLayout();
-      sheetURLAtLoad = resizerURL(sheetWidthFor(first.k, first.dpr));
-
-      const params = new URLSearchParams(location.search);
-      useCSS = params.has('css');
-      if (!useCSS) {
-        if (!initGL()) useCSS = true;
-      }
-      if (useCSS) buildCSSDrum();
-
-      drumAngle = reducedMotion.matches ? REST : REST - 60;
-      targetAngle = REST;
-      velocity = 0;
-
-      applyLayout();
-      if (useCSS) cssRender();
-
-      if (gl) {
-        loadSheet();
-        requestCaptions();
-      }
-      needsDraw = true;
-      requestTick();
-    }
-
-    init();
+      /* Live visitor counts (production origin only; hidden if unreachable) */
+      (function () {
+        var panel = document.getElementById('activity');
+        if (!panel) return;
+        if (location.hostname !== 'l2place.github.io') return;
+        var endpoint = 'https://laplace-visitors.laplace-visitor-counter.workers.dev';
+        var total = document.getElementById('live-visits');
+        var online = document.getElementById('live-online');
+        var visitorId;
+        try {
+          var key = 'laplace-profile-visitor-v1';
+          visitorId = localStorage.getItem(key);
+          if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId || '')) {
+            visitorId = crypto.randomUUID();
+            localStorage.setItem(key, visitorId);
+          }
+        } catch (e) { visitorId = crypto.randomUUID(); }
+        var timer = null, pending = false, live = false;
+        function refresh() {
+          clearTimeout(timer);
+          if (pending || document.hidden) return;
+          pending = true;
+          var controller = new AbortController();
+          var timeout = setTimeout(function () { controller.abort(); }, 8000);
+          fetch(endpoint + '/api/visit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ visitorId: visitorId }),
+            cache: 'no-store',
+            credentials: 'omit',
+            signal: controller.signal
+          }).then(function (response) {
+            if (!response.ok) throw new Error('unavailable');
+            return response.json();
+          }).then(function (data) {
+            if (!Number.isSafeInteger(data.visits) || data.visits < 0 || !Number.isSafeInteger(data.online) || data.online < 0) throw new Error('bad');
+            total.textContent = data.visits.toLocaleString();
+            online.textContent = data.online.toLocaleString();
+            panel.hidden = false;
+            live = true;
+          }).catch(function () {
+            if (!live) panel.hidden = true;
+          }).finally(function () {
+            clearTimeout(timeout);
+            pending = false;
+            if (!document.hidden) timer = setTimeout(refresh, 30000);
+          });
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) refresh();
+          else clearTimeout(timer);
+        });
+        window.addEventListener('pagehide', function () { clearTimeout(timer); });
+        refresh();
+      })();
+    })();
   </script>
 </body>
 </html>

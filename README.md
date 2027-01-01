@@ -1,21 +1,22 @@
-# Laplace — Portfolio
+# Laplace — Profile
 
-Personal portfolio and link hub: an infinite 3D cover-flow drum of project covers, with GitHub, Discord and Projects links.
+A single-page personal link hub for Laplace.
 
-Live site: https://l2place.github.io/
+Live: https://l2place.github.io/
 
-The site is a single `index.html` with inline CSS and JavaScript. There is no build step.
+Links: [GitHub](https://github.com/l2place) and [Discord](https://discord.com/users/567998036010336267).
 
-- `index.html` — the full page (WebGL2 renderer with a CSS 3D fallback, selectable with `?css`).
-- `README.md` — these notes.
+## Files
 
-## Filling in the real content
+- `index.html` — the whole page: inline CSS, motion toggle, particles, card interactions, live visitor count
+- `avatar.jpg` — profile avatar
+- `background.jpg` — background artwork
+- `favicon.svg` — site icon
 
-- `COVER_SHEET_URL` in `index.html` — public URL of the 3312 × 2480 cover sheet (12 square covers in a 4 × 3 grid). While empty, each cover draws as a flat `#1E1E25` square.
-- `PROJECTS` in `index.html` — the 12 `{ title, year, href }` entries used for the cover captions and click targets.
+No build step. Open `index.html` or serve the folder statically.
 
-## Controls
+## Notes
 
-- Wheel, trackpad, touch or mouse drag, and arrow / Page / Space keys turn the drum.
-- Click a front-facing cover to open its project.
-- `prefers-reduced-motion` removes the spring and entrance animation.
+- Dark cinematic layout with one page, avatar, handle, and two link cards (GitHub, Discord).
+- Motion follows `prefers-reduced-motion` and can be toggled in the header; the choice is stored in local storage.
+- The live activity line reads from the existing public visitor counter on `https://l2place.github.io/` and stays hidden everywhere else or when the counter is unreachable.
