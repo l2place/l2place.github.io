@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Laplace — Portfolio</title>
+  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0B0B0E">
+  <link rel="canonical" href="https://l2place.github.io/">
+  <meta property="og:title" content="Laplace — Portfolio">
+  <meta property="og:url" content="https://l2place.github.io/">
+  <meta property="og:type" content="website">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtZ6Hw5aXo.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+    }
+
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #0B0B0E;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      color: #9A968E;
+      overscroll-behavior: none;
+    }
+    a {
+      color: #9A968E;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover { color: #FFFFFF; }
+    a:focus-visible { outline: 1px solid #F2EFE9; outline-offset: 4px; }
+
+    /* Identity block */
+    .identity {
+      position: fixed;
+      left: 45px;
+      top: 14px;
+      z-index: 5;
+    }
+    .identity .avatar {
+      display: block;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      -webkit-user-drag: none;
+    }
+    .identity .name {
+      position: absolute;
+      left: 52px;
+      top: 0;
+      display: block;
+      padding-top: 1px;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 15.5px;
+      letter-spacing: 0.42em;
+      line-height: 1;
+      color: #F2EFE9;
+      white-space: nowrap;
+    }
+    .identity .links {
+      position: absolute;
+      left: 52px;
+      top: 34px;
+      display: flex;
+      gap: 28px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      font-size: 15.2px;
+      line-height: 1;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+    }
+    .identity .links a { display: block; color: #9A968E; }
+    .identity .links a:hover { color: #FFFFFF; }
+
+    /* Phone / tablet portrait identity */
+    .compact .identity { left: 20px; top: 22px; }
+    .compact .identity .avatar { width: 32px; height: 32px; }
+    .compact .identity .name {
+      left: 42px;
+      top: 0;
+      font-size: 14px;
+      letter-spacing: 0.38em;
+    }
+    .compact .identity .links {
+      left: 42px;
+      top: 31px;
+      gap: 22px;
+      font-size: 14px;
+    }
+
+    /* Stage */
+    .stage {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .stage canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* CSS 3D fallback drum */
+    .drum-root {
+      position: absolute;
+      width: 0;
+      height: 0;
+      perspective: 1510px;
+      perspective-origin: 0 0;
+    }
+    .drum-rot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+    .cover {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 282px;
+      height: 282px;
+      transform-style: preserve-3d;
+    }
+    .face {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background-color: #1E1E25;
+      background-repeat: no-repeat;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .face.back { transform: rotateX(180deg); }
+    .cap {
+      position: absolute;
+      left: -11px;
+      top: 291px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      font-size: 9.3px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: #8C887F;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Entrance */
+    html.js .identity .avatar,
+    html.js .identity .name,
+    html.js .identity .links a {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    html.js .identity .links a:nth-child(1) { transition-delay: 0.08s; }
+    html.js .identity .links a:nth-child(2) { transition-delay: 0.16s; }
+    html.js .identity .links a:nth-child(3) { transition-delay: 0.24s; }
+    html.js.ready .identity .avatar,
+    html.js.ready .identity .name,
+    html.js.ready .identity .links a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.js .identity .avatar,
+      html.js .identity .name,
+      html.js .identity .links a {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="identity">
+    <img class="avatar" src="https://raw.githubusercontent.com/l2place/Laplace/main/avatar.jpg" width="40" height="40" alt="Laplace" loading="eager" draggable="false">
+    <span class="name">LAPLACE</span>
+    <nav class="links" aria-label="Links">
+      <a href="https://github.com/l2place" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/567998036010336267" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://github.com/l2place?tab=repositories" target="_blank" rel="noopener noreferrer">Projects</a>
+    </nav>
+  </header>
+
+  <div class="stage" id="stage">
+    <canvas id="drum"></canvas>
+  </div>
+
+  <script type="module">
+    // ------------------------------------------------------------------
+    // Data
+    // ------------------------------------------------------------------
+    // FILL: replace these 12 placeholder entries with Laplace's real projects: name, year, and GitHub repo or live URL.
+    const PROJECTS = [
+      { title: 'Project One', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Two', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Three', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Four', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Five', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Six', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Seven', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Eight', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Nine', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Ten', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Eleven', year: '2026', href: 'https://github.com/l2place' },
+      { title: 'Project Twelve', year: '2026', href: 'https://github.com/l2place' }
+    ];
+
+    // FILL: public URL of the 3312 × 2480 cover sheet (12 square project screenshots, 4 × 3 grid, PNG or JPG).
+    // While empty, every cover is drawn as a flat #1E1E25 square.
+    const COVER_SHEET_URL = '';
+
+    // Cover slot i (0..11) shows this tile number (1..12), top to bottom.
+    const TILE_BY_COVER = [2, 1, 4, 3, 5, 6, 7, 8, 9, 10, 11, 12];
+
+    // ------------------------------------------------------------------
+    // Constants
+    // ------------------------------------------------------------------
+    const R = 698;              // drum radius, design px
+    const VIEW = 1510;          // eye distance from the front-most point, design px
+    const SIZE = 282;           // cover edge, design px
+    const HALF = SIZE / 2;
+    const STEP = 30;            // degrees between covers
+    const REST = 34.35;         // rest angle, degrees
+    const OMEGA = 8.5;          // spring frequency, rad/s
+    const WHEEL_BASE = 329;     // px of wheel travel per cover at k = 1
+    const COLS = [0, 830, 1651, 2480, 3312];
+    const ROWS = [0, 823, 1645, 2480];
+    const CROP = 10;
+    const FLAT = [0.118, 0.118, 0.145];
+    const BG = [11 / 255, 11 / 255, 14 / 255];
+    const QUAD = new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]);
+
+    const root = document.documentElement;
+    const canvas = document.getElementById('drum');
+    const stage = document.getElementById('stage');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    setTimeout(() => root.classList.add('ready'), 1500);
+
+    // Seam-aware texture coordinates for tiles 1..12.
+    const TILE_UV = [];
+    for (let t = 1; t <= 12; t++) {
+      const col = (t - 1) % 4;
+      const row = Math.floor((t - 1) / 4);
+      TILE_UV[t] = {
+        u0: (COLS[col] + CROP) / 3312,
+        u1: (COLS[col + 1] - CROP) / 3312,
+        v0: (ROWS[row] + CROP) / 2480,
+        v1: (ROWS[row + 1] - CROP) / 2480
+      };
+    }
+
+    // ------------------------------------------------------------------
+    // State
+    // ------------------------------------------------------------------
+    let k = 1, cx = 0, cy = 0, stageW = 1, stageH = 1, dpr = 1;
+    let gl = null;
+    let useCSS = false;
+    let proj = null;
+    let sheetURLAtLoad = '';
+
+    let drumAngle = REST;
+    let targetAngle = REST;
+    let velocity = 0;
+    let dragging = false;
+    let pointerId = null;
+    let startedOnStage = false;
+    let startedOnCanvas = false;
+    let startY = 0;
+    let startX = 0;
+    let startAngle = REST;
+    let lastAngle = REST;
+    let lastMoveTs = 0;
+    let smoothedVelocity = 0;
+    let dragDistance = 0;
+    let suppressClick = false;
+    let ready = false;
+    let rafId = 0;
+    let lastTs = null;
+    let needsDraw = true;
+
+    // GL resources
+    let prog = null, quadBuf = null;
+    let locMVP, locRect, locUV, locUseTex, locColor, locTex;
+    let sheetTex = null;
+    let captionInfo = [];
+    let captionsReady = false;
+
+    // CSS fallback resources
+    let cssRoot = null, cssRot = null, cssCovers = [];
+
+    const rad = d => d * Math.PI / 180;
+
+    // ------------------------------------------------------------------
+    // Layout
+    // ------------------------------------------------------------------
+    function readLayout() {
+      const W = innerWidth;
+      const H = innerHeight;
+      const compact = W < 820 && H > W;
+      const nextDpr = Math.min(devicePixelRatio || 1, 2);
+      const stageTop = compact ? 92 : 0;
+      const nextStageW = W;
+      const nextStageH = H - stageTop;
+      let nextK, nextCx, nextCy;
+      if (compact) {
+        nextK = Math.min((H - 92) / 900, (W * 0.64) / SIZE);
+        nextCx = W * 0.5;
+        nextCy = nextStageH * 0.5;
+      } else {
+        nextK = Math.min(H / 900, (W * 0.30) / SIZE);
+        nextCx = W * 0.7076;
+        nextCy = H * 0.5;
+      }
+      return { compact, dpr: nextDpr, stageTop, stageW: nextStageW, stageH: nextStageH, k: nextK, cx: nextCx, cy: nextCy };
+    }
+
+    function sheetWidthFor(kNow, dprNow) {
+      const raw = SIZE * kNow * dprNow * 4 * 1.25;
+      return Math.min(3312, Math.max(1600, Math.ceil(raw / 200) * 200));
+    }
+
+    function resizerURL(width) {
+      if (!COVER_SHEET_URL) return '';
+      return 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(COVER_SHEET_URL) + '&w=' + width + '&q=85';
+    }
+
+    function applyLayout() {
+      const l = readLayout();
+      k = l.k; cx = l.cx; cy = l.cy; stageW = l.stageW; stageH = l.stageH; dpr = l.dpr;
+      root.classList.toggle('compact', l.compact);
+      stage.style.top = l.stageTop + 'px';
+      if (gl) {
+        canvas.width = Math.max(1, Math.round(stageW * dpr));
+        canvas.height = Math.max(1, Math.round(stageH * dpr));
+        proj = makeProjection();
+      } else if (useCSS) {
+        cssApplyLayout();
+      }
+      needsDraw = true;
+    }
+
+    function makeProjection() {
+      const f = VIEW;
+      const A = (2 * k * f) / stageW;
+      const B = (-2 * k * f) / stageH;
+      const offX = (2 * cx) / stageW - 1;
+      const offY = 1 - (2 * cy) / stageH;
+      const near = 1;
+      const far = 3200;
+      const a = (far + near) / (far - near);
+      const b = (-2 * near * far) / (far - near);
+      return new Float32Array([
+        A, 0, 0, 0,
+        0, B, 0, 0,
+        -offX, -offY, -a, -1,
+        offX * f, offY * f, a * f + b, f
+      ]);
+    }
+
+    function modelMatrix(theta) {
+      const c = Math.cos(theta);
+      const s = Math.sin(theta);
+      return new Float32Array([
+        1, 0, 0, 0,
+        0, c, s, 0,
+        0, 0, 1, 0,
+        0, -R * s, R * c - R, 1
+      ]);
+    }
+
+    function multiply(a, b) {
+      const out = new Float32Array(16);
+      for (let col = 0; col < 4; col++) {
+        for (let row = 0; row < 4; row++) {
+          let sum = 0;
+          for (let i = 0; i < 4; i++) sum += a[i * 4 + row] * b[col * 4 + i];
+          out[col * 4 + row] = sum;
+        }
+      }
+      return out;
+    }
+
+    function isBack(theta) {
+      return Math.cos(theta) * (VIEW + R) <= R;
+    }
+
+    // ------------------------------------------------------------------
+    // WebGL2 renderer
+    // ------------------------------------------------------------------
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    function initGL() {
+      const context = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true });
+      if (!context) return null;
+      gl = context;
+      const vs = compile(gl.VERTEX_SHADER, `#version 300 es
+        layout(location = 0) in vec2 aPos;
+        uniform mat4 uMVP;
+        uniform vec4 uRect;
+        uniform vec4 uUV;
+        out vec2 vUV;
+        void main() {
+          vec2 local = uRect.xy + aPos * uRect.zw;
+          gl_Position = uMVP * vec4(local, 0.0, 1.0);
+          vUV = mix(uUV.xy, uUV.zw, aPos);
+        }`);
+      const fs = compile(gl.FRAGMENT_SHADER, `#version 300 es
+        precision highp float;
+        in vec2 vUV;
+        uniform sampler2D uTex;
+        uniform float uUseTex;
+        uniform vec3 uColor;
+        out vec4 outColor;
+        void main() {
+          if (uUseTex > 0.5) {
+            outColor = texture(uTex, vUV);
+          } else {
+            outColor = vec4(uColor, 1.0);
+          }
+        }`);
+      if (!vs || !fs) return null;
+      prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        gl = null;
+        return null;
+      }
+      gl.useProgram(prog);
+      locMVP = gl.getUniformLocation(prog, 'uMVP');
+      locRect = gl.getUniformLocation(prog, 'uRect');
+      locUV = gl.getUniformLocation(prog, 'uUV');
+      locUseTex = gl.getUniformLocation(prog, 'uUseTex');
+      locColor = gl.getUniformLocation(prog, 'uColor');
+      locTex = gl.getUniformLocation(prog, 'uTex');
+      gl.uniform1i(locTex, 0);
+
+      quadBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, QUAD, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      return gl;
+    }
+
+    function finishTexture(anisotropyExt) {
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      if (anisotropyExt) {
+        const max = gl.getParameter(anisotropyExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1;
+        gl.texParameterf(gl.TEXTURE_2D, anisotropyExt.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, max));
+      }
+      gl.generateMipmap(gl.TEXTURE_2D);
+    }
+
+    function loadSheet() {
+      if (!gl || !sheetURLAtLoad) return;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        if (!gl) return;
+        const aniso = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+        const tex = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        finishTexture(aniso);
+        sheetTex = tex;
+        needsDraw = true;
+        requestTick();
+      };
+      img.onerror = () => { /* flat placeholder squares stay in place */ };
+      img.src = sheetURLAtLoad;
+    }
+
+    const CAPTION_SCALE = 4;
+    const CAPTION_FONT = 9.3;     // design px
+    const CAPTION_PAD = 4;        // design px of transparent bleed
+
+    function buildCaptionTextures() {
+      if (!gl || captionsReady) return;
+      const fontPx = CAPTION_FONT * CAPTION_SCALE;
+      const padPx = CAPTION_PAD * CAPTION_SCALE;
+      const spacing = 0.01 * fontPx;
+      const font = `400 ${fontPx}px Inter, system-ui, sans-serif`;
+      const aniso = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+      const measureCanvas = document.createElement('canvas');
+      const measureCtx = measureCanvas.getContext('2d');
+      measureCtx.font = font;
+      if ('letterSpacing' in measureCtx) measureCtx.letterSpacing = `${spacing}px`;
+
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+
+      for (let tile = 1; tile <= 12; tile++) {
+        const project = PROJECTS[tile - 1];
+        const text = `${project.title} — ${project.year}`;
+        const advance = measureCtx.measureText(text).width;
+        const cw = Math.ceil(advance) + padPx * 2;
+        const ch = Math.ceil(fontPx) + padPx * 2;
+        const sc = document.createElement('canvas');
+        sc.width = cw;
+        sc.height = ch;
+        const ctx = sc.getContext('2d');
+        ctx.font = font;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = `${spacing}px`;
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#8C887F';
+        ctx.fillText(text, padPx, padPx + 0.865 * fontPx);
+
+        const tex = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sc);
+        finishTexture(aniso);
+        captionInfo[tile] = {
+          tex,
+          left: -HALF - 11 - CAPTION_PAD,
+          top: HALF + 9 - CAPTION_PAD,
+          width: cw / CAPTION_SCALE,
+          height: ch / CAPTION_SCALE
+        };
+      }
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      captionsReady = true;
+      needsDraw = true;
+      requestTick();
+    }
+
+    function requestCaptions() {
+      if (!gl) return;
+      const run = () => buildCaptionTextures();
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('400 37.2px Inter').then(() => document.fonts.load('400 37.2px Montserrat')).catch(() => {}).then(run);
+      } else {
+        run();
+      }
+    }
+
+    function glDraw() {
+      if (!gl || !proj) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(BG[0], BG[1], BG[2], 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.activeTexture(gl.TEXTURE0);
+
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LESS);
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
+      gl.disable(gl.CULL_FACE);
+
+      const computed = [];
+      for (let i = 0; i < 12; i++) {
+        const theta = rad(drumAngle - STEP * i);
+        const tile = TILE_BY_COVER[i];
+        const mvp = multiply(proj, modelMatrix(theta));
+        const back = isBack(theta);
+        const uv = TILE_UV[tile];
+        computed.push({ mvp, tile, back, theta });
+
+        gl.uniformMatrix4fv(locMVP, false, mvp);
+        gl.uniform4f(locRect, -HALF, -HALF, SIZE, SIZE);
+        if (sheetTex) {
+          gl.uniform1f(locUseTex, 1);
+          gl.bindTexture(gl.TEXTURE_2D, sheetTex);
+          if (back) gl.uniform4f(locUV, uv.u0, uv.v1, uv.u1, uv.v0);
+          else gl.uniform4f(locUV, uv.u0, uv.v0, uv.u1, uv.v1);
+        } else {
+          gl.uniform1f(locUseTex, 0);
+          gl.uniform3f(locColor, FLAT[0], FLAT[1], FLAT[2]);
+          gl.uniform4f(locUV, 0, 0, 1, 1);
+        }
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      if (captionsReady) {
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        for (const item of computed) {
+          if (item.back) continue;
+          const info = captionInfo[item.tile];
+          if (!info) continue;
+          gl.uniformMatrix4fv(locMVP, false, item.mvp);
+          gl.uniform4f(locRect, info.left, info.top, info.width, info.height);
+          gl.uniform4f(locUV, 0, 0, 1, 1);
+          gl.uniform1f(locUseTex, 1);
+          gl.bindTexture(gl.TEXTURE_2D, info.tex);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // CSS 3D fallback
+    // ------------------------------------------------------------------
+    function buildCSSDrum() {
+      const drumRoot = document.createElement('div');
+      drumRoot.className = 'drum-root';
+      const rot = document.createElement('div');
+      rot.className = 'drum-rot';
+      drumRoot.appendChild(rot);
+      for (let i = 0; i < 12; i++) {
+        const tile = TILE_BY_COVER[i];
+        const project = PROJECTS[tile - 1];
+        const cover = document.createElement('div');
+        cover.className = 'cover';
+        const front = document.createElement('a');
+        front.className = 'face front';
+        front.href = project.href;
+        front.target = '_blank';
+        front.rel = 'noopener noreferrer';
+        const cap = document.createElement('span');
+        cap.className = 'cap';
+        cap.textContent = `${project.title} — ${project.year}`;
+        front.appendChild(cap);
+        const back = document.createElement('div');
+        back.className = 'face back';
+        back.setAttribute('aria-hidden', 'true');
+        cover.append(front, back);
+        rot.appendChild(cover);
+        cssCovers.push({ cover, front, back, cap, tile });
+      }
+      stage.innerHTML = '';
+      stage.appendChild(drumRoot);
+      cssRoot = drumRoot;
+      cssRot = rot;
+    }
+
+    function applyFaceBackground(face, tile) {
+      if (!sheetURLAtLoad) {
+        face.style.backgroundImage = 'none';
+        face.style.backgroundColor = '#1E1E25';
+        return;
+      }
+      const col = (tile - 1) % 4;
+      const row = Math.floor((tile - 1) / 4);
+      const x0 = COLS[col] + CROP;
+      const x1 = COLS[col + 1] - CROP;
+      const y0 = ROWS[row] + CROP;
+      const y1 = ROWS[row + 1] - CROP;
+      const coverSize = SIZE * k;
+      const sx = coverSize / (x1 - x0);
+      const sy = coverSize / (y1 - y0);
+      face.style.backgroundImage = `url("${sheetURLAtLoad}")`;
+      face.style.backgroundSize = `${3312 * sx}px ${2480 * sy}px`;
+      face.style.backgroundPosition = `${-x0 * sx}px ${-y0 * sy}px`;
+      face.style.backgroundColor = 'transparent';
+    }
+
+    function cssApplyLayout() {
+      if (!cssRoot) return;
+      cssRoot.style.left = `${cx}px`;
+      cssRoot.style.top = `${cy}px`;
+      cssRoot.style.perspective = `${VIEW * k}px`;
+      const coverSize = SIZE * k;
+      for (let i = 0; i < cssCovers.length; i++) {
+        const item = cssCovers[i];
+        item.cover.style.width = `${coverSize}px`;
+        item.cover.style.height = `${coverSize}px`;
+        item.cover.style.left = `${-coverSize / 2}px`;
+        item.cover.style.top = `${-coverSize / 2}px`;
+        item.cover.style.transform = `rotateX(${-STEP * i}deg) translateZ(${R * k}px)`;
+        applyFaceBackground(item.front, item.tile);
+        applyFaceBackground(item.back, item.tile);
+        item.cap.style.left = `${-11 * k}px`;
+        item.cap.style.top = `${coverSize + 9 * k}px`;
+        item.cap.style.fontSize = `${9.3 * k}px`;
+      }
+      cssRender();
+    }
+
+    function cssRender() {
+      if (!cssRot) return;
+      cssRot.style.transform = `translateZ(${-R * k}px) rotateX(${drumAngle}deg)`;
+    }
+
+    // ------------------------------------------------------------------
+    // Frame loop
+    // ------------------------------------------------------------------
+    function requestTick() {
+      if (!rafId) rafId = requestAnimationFrame(frame);
+    }
+
+    function frame(ts) {
+      rafId = 0;
+      if (!ready) {
+        ready = true;
+        root.classList.add('ready');
+      }
+      const prev = lastTs;
+      lastTs = ts;
+      const dt = prev === null ? 0 : Math.min((ts - prev) / 1000, 0.064);
+      const rm = reducedMotion.matches;
+      let moved = false;
+
+      if (!dragging) {
+        if (rm) {
+          if (drumAngle !== targetAngle) {
+            drumAngle = targetAngle;
+            velocity = 0;
+            moved = true;
+          }
+        } else {
+          const dist = targetAngle - drumAngle;
+          if (Math.abs(dist) < 0.0005 && Math.abs(velocity) < 0.01) {
+            if (drumAngle !== targetAngle || velocity !== 0) {
+              drumAngle = targetAngle;
+              velocity = 0;
+              moved = true;
+            }
+          } else if (dt > 0) {
+            const steps = Math.max(1, Math.ceil(dt / 0.004));
+            const h = dt / steps;
+            for (let s = 0; s < steps; s++) {
+              const accel = OMEGA * OMEGA * (targetAngle - drumAngle) - 2 * OMEGA * velocity;
+              velocity += accel * h;
+              drumAngle += velocity * h;
+            }
+            moved = true;
+            if (Math.abs(targetAngle - drumAngle) < 0.0005 && Math.abs(velocity) < 0.01) {
+              drumAngle = targetAngle;
+              velocity = 0;
+            }
+          }
+        }
+      }
+
+      if (moved || needsDraw) {
+        if (useCSS) cssRender();
+        else glDraw();
+        needsDraw = false;
+      }
+
+      const still = !dragging && !rm &&
+        (Math.abs(targetAngle - drumAngle) >= 0.0005 || Math.abs(velocity) >= 0.01);
+      if (still) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        lastTs = null;
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Input
+    // ------------------------------------------------------------------
+    function degreesPerPixel() {
+      return STEP / (WHEEL_BASE * k);
+    }
+
+    function moveTarget(delta) {
+      targetAngle += delta;
+      if (reducedMotion.matches) {
+        drumAngle = targetAngle;
+        velocity = 0;
+      }
+      needsDraw = true;
+      requestTick();
+    }
+
+    window.addEventListener('wheel', event => {
+      event.preventDefault();
+      if (dragging) return;
+      let delta = event.deltaY;
+      if (event.deltaMode === 1) delta *= 16;
+      else if (event.deltaMode === 2) delta *= innerHeight;
+      moveTarget(delta * degreesPerPixel());
+    }, { passive: false });
+
+    window.addEventListener('keydown', event => {
+      let delta = 0;
+      if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ' || event.key === 'Spacebar') delta = STEP;
+      else if (event.key === 'ArrowUp' || event.key === 'PageUp') delta = -STEP;
+      else return;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      moveTarget(delta);
+    });
+
+    function projectPoints(theta) {
+      const c = Math.cos(theta);
+      const s = Math.sin(theta);
+      return [[-HALF, -HALF], [HALF, -HALF], [HALF, HALF], [-HALF, HALF]].map(([x, y]) => {
+        const Y = y * c - R * s;
+        const Z = y * s + R * c - R;
+        const w = (VIEW - Z) / VIEW;
+        return [cx + (k * x) / w, cy + (k * Y) / w];
+      });
+    }
+
+    function insideQuad(px, py, pts) {
+      let inside = false;
+      for (let i = 0, j = 3; i < 4; j = i++) {
+        const xi = pts[i][0], yi = pts[i][1];
+        const xj = pts[j][0], yj = pts[j][1];
+        const cross = (yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
+        if (cross) inside = !inside;
+      }
+      return inside;
+    }
+
+    function hitCover(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      let best = -1;
+      let bestDepth = Infinity;
+      for (let i = 0; i < 12; i++) {
+        const theta = rad(drumAngle - STEP * i);
+        if (Math.cos(theta) <= 0.05) continue;
+        if (!insideQuad(px, py, projectPoints(theta))) continue;
+        const depth = VIEW - (R * Math.cos(theta) - R);
+        if (depth < bestDepth) {
+          bestDepth = depth;
+          best = i;
+        }
+      }
+      return best;
+    }
+
+    function openProject(coverIndex) {
+      const project = PROJECTS[TILE_BY_COVER[coverIndex] - 1];
+      const a = document.createElement('a');
+      a.href = project.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function updateHover(event) {
+      if (useCSS || !gl) return;
+      if (event.pointerType && event.pointerType !== 'mouse') {
+        canvas.style.cursor = 'default';
+        return;
+      }
+      canvas.style.cursor = hitCover(event.clientX, event.clientY) >= 0 ? 'pointer' : 'default';
+    }
+
+    window.addEventListener('pointerdown', event => {
+      if (dragging) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (event.isPrimary === false) return;
+      const target = event.target;
+      if (target && target.closest && target.closest('a')) return;
+      suppressClick = false;
+      dragging = true;
+      pointerId = event.pointerId;
+      startedOnStage = stage.contains(target);
+      startedOnCanvas = target === canvas;
+      startY = event.clientY;
+      startX = event.clientX;
+      startAngle = drumAngle;
+      lastAngle = drumAngle;
+      lastMoveTs = performance.now();
+      smoothedVelocity = 0;
+      dragDistance = 0;
+      targetAngle = drumAngle;
+      velocity = 0;
+      try { stage.setPointerCapture(event.pointerId); } catch (e) {}
+    });
+
+    window.addEventListener('pointermove', event => {
+      if (dragging && event.pointerId === pointerId) {
+        const now = performance.now();
+        const dpp = degreesPerPixel();
+        drumAngle = startAngle - (event.clientY - startY) * dpp;
+        targetAngle = drumAngle;
+        const sampleDt = Math.max(1, now - lastMoveTs) / 1000;
+        const sampleVelocity = (drumAngle - lastAngle) / sampleDt;
+        smoothedVelocity = 0.7 * sampleVelocity + 0.3 * smoothedVelocity;
+        lastAngle = drumAngle;
+        lastMoveTs = now;
+        dragDistance = Math.max(dragDistance, Math.hypot(event.clientX - startX, event.clientY - startY));
+        needsDraw = true;
+        requestTick();
+      } else {
+        updateHover(event);
+      }
+    }, { passive: true });
+
+    function endDrag(event) {
+      if (!dragging || event.pointerId !== pointerId) return;
+      const wasClick = dragDistance <= 6;
+      const now = performance.now();
+      const recent = now - lastMoveTs < 90;
+      dragging = false;
+      pointerId = null;
+      if (event.type === 'pointerup' && !reducedMotion.matches && recent && dragDistance > 0) {
+        velocity = smoothedVelocity;
+        targetAngle = drumAngle + velocity * 2 / OMEGA;
+      } else {
+        velocity = 0;
+        targetAngle = drumAngle;
+      }
+      if (dragDistance > 6) suppressClick = true;
+      if (wasClick && startedOnCanvas && !useCSS && event.type === 'pointerup') {
+        const hit = hitCover(event.clientX, event.clientY);
+        if (hit >= 0) openProject(hit);
+      }
+      if (useCSS) updateHover(event);
+      requestTick();
+    }
+
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    document.documentElement.addEventListener('pointerleave', () => {
+      if (!useCSS) canvas.style.cursor = 'default';
+    });
+
+    // Drags must never trigger a native link activation (CSS fallback faces).
+    window.addEventListener('click', event => {
+      if (suppressClick) {
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      }
+    }, true);
+
+    // ------------------------------------------------------------------
+    // Boot
+    // ------------------------------------------------------------------
+    window.addEventListener('resize', () => {
+      applyLayout();
+      requestTick();
+    });
+
+    reducedMotion.addEventListener('change', () => {
+      velocity = 0;
+      if (reducedMotion.matches) {
+        drumAngle = targetAngle;
+      }
+      needsDraw = true;
+      requestTick();
+    });
+
+    function init() {
+      const first = readLayout();
+      sheetURLAtLoad = resizerURL(sheetWidthFor(first.k, first.dpr));
+
+      const params = new URLSearchParams(location.search);
+      useCSS = params.has('css');
+      if (!useCSS) {
+        if (!initGL()) useCSS = true;
+      }
+      if (useCSS) buildCSSDrum();
+
+      drumAngle = reducedMotion.matches ? REST : REST - 60;
+      targetAngle = REST;
+      velocity = 0;
+
+      applyLayout();
+      if (useCSS) cssRender();
+
+      if (gl) {
+        loadSheet();
+        requestCaptions();
+      }
+      needsDraw = true;
+      requestTick();
+    }
+
+    init();
+  </script>
+</body>
+</html>
