@@ -6,21 +6,20 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#050505">
   <meta name="description" content="Laplace (@l2place) — GitHub and Discord.">
-  <title>Laplace — Profile</title>
+  <title>Laplace Links</title>
   <link rel="canonical" href="https://l2place.github.io/">
-  <meta property="og:title" content="Laplace — Profile">
+  <meta property="og:title" content="Laplace Links">
   <meta property="og:description" content="Laplace (@l2place) — GitHub and Discord.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://l2place.github.io/">
-  <link rel="icon" href="favicon.svg?v=20261231b" type="image/svg+xml">
+  <link rel="icon" type="image/png" href="favicon.png?v=20270101">
+  <link rel="apple-touch-icon" href="favicon.png?v=20270101">
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
-      var p = null;
-      try { p = localStorage.getItem('laplace-motion'); } catch (e) {}
-      var sys = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      d.dataset.motion = (p === 'on' || (p !== 'off' && !sys)) ? 'on' : 'off';
+      var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.dataset.motion = rm ? 'off' : 'on';
     })();
   </script>
   <style>
@@ -64,19 +63,28 @@
     .scene { position: fixed; inset: 0; z-index: -4; overflow: hidden; pointer-events: none; background: var(--bg); }
     .scene-bg {
       position: absolute;
-      inset: -7%;
-      background: #080808 url("background.jpg") 72% 30% / cover no-repeat;
-      filter: grayscale(1) contrast(1.06) brightness(.62);
-      animation: bg-drift 26s ease-in-out infinite alternate;
+      inset: -8%;
+      background: #070707 url("background.jpg") 50% 36% / cover no-repeat;
+      filter: saturate(.96) contrast(1.04) brightness(.78);
+      animation: bg-drift 28s ease-in-out infinite alternate;
       will-change: transform;
     }
     .scene-grade {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 62% 70% at 50% 48%, rgba(5, 5, 5, .5) 0%, rgba(5, 5, 5, .8) 52%, rgba(5, 5, 5, .96) 100%),
-        linear-gradient(180deg, rgba(5, 5, 5, .55) 0%, transparent 24%, transparent 66%, rgba(5, 5, 5, .88) 100%),
-        linear-gradient(90deg, rgba(5, 5, 5, .62) 0%, transparent 40%, transparent 68%, rgba(5, 5, 5, .58) 100%);
+        radial-gradient(ellipse 68% 76% at 50% 48%, rgba(5, 5, 5, .26) 0%, rgba(5, 5, 5, .56) 58%, rgba(5, 5, 5, .93) 100%),
+        linear-gradient(180deg, rgba(5, 5, 5, .42) 0%, transparent 22%, transparent 68%, rgba(5, 5, 5, .84) 100%);
+    }
+    .scene-beam {
+      position: absolute;
+      inset: -35%;
+      pointer-events: none;
+      background: linear-gradient(112deg, transparent 41%, rgba(255, 255, 255, .04) 46%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, .04) 54%, transparent 59%);
+      transform: translateX(-65%);
+      animation: beam-sweep 19s cubic-bezier(.37, 0, .63, 1) infinite;
+      mix-blend-mode: screen;
+      will-change: transform;
     }
     .scene-mist { position: absolute; inset: -12%; overflow: hidden; }
     .scene-mist::before, .scene-mist::after {
@@ -122,7 +130,7 @@
     .panel {
       position: relative;
       width: min(100%, 560px);
-      padding: 48px 40px 30px;
+      padding: 44px 40px 30px;
       text-align: center;
       border: 1px solid var(--line-2);
       border-radius: 28px;
@@ -144,33 +152,6 @@
       background: radial-gradient(58% 36% at 50% 0%, rgba(255, 255, 255, .13), transparent 72%);
     }
 
-    .motion {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 34px;
-      padding: 0 12px;
-      border: 1px solid var(--line-2);
-      border-radius: 999px;
-      color: var(--muted);
-      background: rgba(6, 6, 6, .5);
-      font: 500 9.5px/1 var(--font-mono);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
-    }
-    .motion:hover { color: var(--text); border-color: rgba(255, 255, 255, .45); background: rgba(18, 18, 18, .85); }
-    .motion svg { width: 11px; height: 11px; flex-shrink: 0; }
-    .play-icon { display: none; }
-    html[data-motion='off'] .play-icon { display: block; }
-    html[data-motion='off'] .pause-icon { display: none; }
-
     .avatar {
       position: relative;
       display: block;
@@ -179,6 +160,7 @@
       margin: 0 auto;
       border-radius: 50%;
       object-fit: cover;
+      object-position: 50% 50%;
       border: 1px solid rgba(255, 255, 255, .45);
       box-shadow:
         0 0 0 6px rgba(255, 255, 255, .07),
@@ -357,8 +339,12 @@
 
     /* Motion */
     @keyframes bg-drift {
-      0% { transform: translate3d(calc(var(--scene-x, 0px) - 1.2%), calc(var(--scene-y, 0px) - .8%), 0) scale(1.07); }
-      100% { transform: translate3d(calc(var(--scene-x, 0px) + 1.4%), calc(var(--scene-y, 0px) + 1%), 0) scale(1.15); }
+      0% { transform: translate3d(calc(var(--scene-x, 0px) - 1.6%), calc(var(--scene-y, 0px) - 1%), 0) scale(1.06); }
+      100% { transform: translate3d(calc(var(--scene-x, 0px) + 1.6%), calc(var(--scene-y, 0px) + 1.2%), 0) scale(1.15); }
+    }
+    @keyframes beam-sweep {
+      0%, 52% { transform: translateX(-65%); }
+      100% { transform: translateX(65%); }
     }
     @keyframes mist-drift {
       from { transform: translate3d(-5%, -5%, 0) scale(.9); }
@@ -387,8 +373,7 @@
 
     @media (max-width: 620px) {
       .shell { padding: 18px 16px; }
-      .panel { padding: 44px 24px 26px; border-radius: 24px; }
-      .motion { top: 13px; right: 13px; min-height: 32px; padding: 0 10px; }
+      .panel { padding: 40px 24px 26px; border-radius: 24px; }
       .avatar { width: 86px; height: 86px; }
       h1 { margin-top: 20px; font-size: clamp(2.65rem, 12vw, 3.4rem); }
       .links { margin-top: 24px; gap: 10px; }
@@ -396,13 +381,11 @@
       .btn-copy { gap: 8px; }
     }
     @media (max-width: 380px) {
-      .panel { padding: 42px 18px 24px; }
-      .motion span { display: none; }
-      .motion { width: 34px; padding: 0; }
+      .panel { padding: 38px 18px 24px; }
       h1 { font-size: 2.5rem; }
     }
     @media (max-height: 680px) and (min-width: 621px) {
-      .panel { padding-top: 40px; padding-bottom: 24px; }
+      .panel { padding-top: 36px; padding-bottom: 24px; }
       .avatar { width: 82px; height: 82px; }
       h1 { font-size: 2.7rem; margin-top: 16px; }
       .links { margin-top: 22px; }
@@ -434,6 +417,7 @@
     <div class="scene-bg"></div>
     <div class="scene-grade"></div>
     <div class="scene-mist"></div>
+    <div class="scene-beam"></div>
     <div class="scene-grain"></div>
   </div>
   <canvas id="particles" aria-hidden="true"></canvas>
@@ -441,13 +425,7 @@
 
   <div class="shell">
     <main class="panel" id="main">
-      <button class="motion" id="motion-toggle" type="button" aria-pressed="true" title="Pause animations">
-        <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4v8M11 4v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 7 5-7 5z" fill="currentColor"/></svg>
-        <span>Motion on</span>
-      </button>
-
-      <img class="avatar" src="avatar.jpg" width="98" height="98" alt="Laplace's illustrated avatar" fetchpriority="high">
+      <img class="avatar" src="logo.jpg" width="98" height="98" alt="Laplace logo" fetchpriority="high">
       <h1 id="profile-name">Laplace<span>.</span></h1>
       <p class="handle">@l2place</p>
 
@@ -477,7 +455,7 @@
     </main>
 
     <footer class="foot">
-      <span>© 2026 Laplace</span>
+      <span>© 2027 Laplace</span>
       <span class="sep" aria-hidden="true"></span>
       <a href="https://github.com/l2place/l2place.github.io" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </footer>
@@ -488,36 +466,57 @@
       'use strict';
       var root = document.documentElement;
       var motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-      var preference = null;
-      try { preference = localStorage.getItem('laplace-motion'); } catch (e) {}
 
       function motionOn() {
-        return preference === 'on' || (preference !== 'off' && !motionQuery.matches);
+        return !motionQuery.matches;
       }
 
       function applyMotion() {
-        var on = motionOn();
-        root.dataset.motion = on ? 'on' : 'off';
-        var btn = document.getElementById('motion-toggle');
-        if (btn) {
-          btn.setAttribute('aria-pressed', String(on));
-          btn.title = on ? 'Pause animations' : 'Enable animations';
-          var label = btn.querySelector('span');
-          if (label) label.textContent = on ? 'Motion on' : 'Enable motion';
-        }
+        root.dataset.motion = motionOn() ? 'on' : 'off';
         window.dispatchEvent(new Event('laplace:motionchange'));
       }
 
-      var toggle = document.getElementById('motion-toggle');
-      if (toggle) {
-        toggle.addEventListener('click', function () {
-          preference = motionOn() ? 'off' : 'on';
-          try { localStorage.setItem('laplace-motion', preference); } catch (e) {}
-          applyMotion();
-        });
-      }
       if (motionQuery.addEventListener) motionQuery.addEventListener('change', applyMotion);
       applyMotion();
+
+      /* Animated tab title: types "Laplace Links" in a loop */
+      (function () {
+        var full = 'Laplace Links';
+        document.title = full;
+        var pos = full.length;
+        var mode = 'hold';
+        var ticks = 26;
+        var caret = true;
+        setInterval(function () {
+          if (motionQuery.matches) { document.title = full; return; }
+          if (mode === 'hold') {
+            caret = !caret;
+            document.title = full + (caret ? ' |' : '');
+            if (--ticks <= 0) mode = 'erase';
+            return;
+          }
+          if (mode === 'erase') {
+            pos--;
+            if (pos <= 0) { pos = 0; mode = 'rest'; ticks = 8; document.title = '|'; return; }
+            document.title = full.slice(0, pos) + '|';
+            return;
+          }
+          if (mode === 'rest') {
+            document.title = '|';
+            if (--ticks <= 0) mode = 'type';
+            return;
+          }
+          pos++;
+          if (pos >= full.length) {
+            pos = full.length;
+            mode = 'hold';
+            ticks = 28;
+            document.title = full + ' |';
+            return;
+          }
+          document.title = full.slice(0, pos) + '|';
+        }, 110);
+      })();
 
       /* Tap ripple on the link pills */
       (function () {
@@ -538,14 +537,14 @@
         });
       })();
 
-      /* Drifting particles, streaks and pointer ripples */
+      /* Drifting particles, bokeh, streaks and pointer ripples */
       (function () {
         var canvas = document.getElementById('particles');
         var ctx = canvas && canvas.getContext('2d');
         if (!ctx) return;
         var fine = matchMedia('(pointer: fine)');
         var pointer = { x: 0, y: 0, active: false, sceneX: 0, sceneY: 0 };
-        var particles = [], ripples = [], streaks = [];
+        var particles = [], orbs = [], ripples = [], streaks = [];
         var width = 0, height = 0, frame = null, previous = 0, elapsed = 0, nextStreak = 1.5;
         var rand = function (min, max) { return min + Math.random() * (max - min); };
         var enabled = function () { return motionOn() && !document.hidden; };
@@ -561,12 +560,30 @@
         brush.fillStyle = glow;
         brush.fillRect(0, 0, 64, 64);
 
+        var orb = document.createElement('canvas');
+        orb.width = orb.height = 128;
+        var orbBrush = orb.getContext('2d');
+        var orbGlow = orbBrush.createRadialGradient(64, 64, 0, 64, 64, 64);
+        orbGlow.addColorStop(0, 'rgba(255,255,255,.55)');
+        orbGlow.addColorStop(.52, 'rgba(236,236,236,.18)');
+        orbGlow.addColorStop(1, 'rgba(255,255,255,0)');
+        orbBrush.fillStyle = orbGlow;
+        orbBrush.fillRect(0, 0, 128, 128);
+
         function makeParticle() {
           var depth = rand(.3, 1);
           return {
             x: rand(0, width), y: rand(0, height), depth: depth,
             speed: 18 + depth * 35, size: 6 + depth * 10,
             phase: rand(0, Math.PI * 2), drift: rand(-11, 11)
+          };
+        }
+        function makeOrb() {
+          return {
+            x: rand(0, width), y: rand(0, height),
+            radius: rand(34, 118), speed: rand(4, 13),
+            drift: rand(-8, 8), sway: rand(6, 18),
+            phase: rand(0, Math.PI * 2), alpha: rand(.05, .14)
           };
         }
         function resize() {
@@ -577,9 +594,12 @@
           canvas.style.width = width + 'px';
           canvas.style.height = height + 'px';
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          var count = Math.min(90, Math.max(32, Math.round(width * height / 14500)));
+          var count = Math.min(96, Math.max(36, Math.round(width * height / 13500)));
           particles.length = 0;
           for (var i = 0; i < count; i++) particles.push(makeParticle());
+          var orbCount = Math.min(9, Math.max(3, Math.round(width * height / 200000)));
+          orbs.length = 0;
+          for (var o = 0; o < orbCount; o++) orbs.push(makeOrb());
           render(0);
         }
         function render(dt) {
@@ -592,6 +612,19 @@
           pointer.sceneY += (targetY - pointer.sceneY) * easing;
           root.style.setProperty('--scene-x', pointer.sceneX.toFixed(2) + 'px');
           root.style.setProperty('--scene-y', pointer.sceneY.toFixed(2) + 'px');
+
+          // Large soft bokeh discs drifting behind the dust.
+          for (var o = 0; o < orbs.length; o++) {
+            var b = orbs[o];
+            b.y -= b.speed * dt;
+            b.x += (b.drift + Math.sin(elapsed * .22 + b.phase) * b.sway) * dt;
+            if (b.y < -b.radius * 2) { b.y = height + b.radius * 2; b.x = rand(0, width); }
+            if (b.x < -b.radius * 2) b.x = width + b.radius * 2;
+            if (b.x > width + b.radius * 2) b.x = -b.radius * 2;
+            ctx.globalAlpha = b.alpha * (0.82 + 0.18 * Math.sin(elapsed * .5 + b.phase));
+            ctx.drawImage(orb, b.x - b.radius, b.y - b.radius, b.radius * 2, b.radius * 2);
+          }
+
           for (var i = 0; i < particles.length; i++) {
             var p = particles[i];
             p.y -= p.speed * dt;
