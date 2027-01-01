@@ -18,7 +18,8 @@ No build step. Open `index.html` or serve the folder statically.
 
 ## Notes
 
-- Centered glass panel over the artwork: logo, name, handle, then a vertical pill stack for GitHub and Discord.
+- Centered glass box (446 px wide on desktop) over the blurred, dimmed artwork: red-accented ringed logo, `Laplace.` with a red period, `@l2place`, star ornament divider, two stacked glass link cards (GitHub, Discord), and a live activity pill with side rules.
+- Motion: rotating red avatar ring, pulsing red period and card glow, slow-turning divider star, twinkling corner sparkles, sweeping card sheen, pulsing live dot, plus hover/focus red rim glow on the link cards.
 - The tab title types and erases "Laplace Links" in a loop.
 - Background layers: slow pan/zoom artwork, drifting mist, a sweeping light beam, rising grain, soft bokeh orbs, dust particles, occasional streaks, and pointer ripples.
 - Motion follows `prefers-reduced-motion` automatically (the manual toggle was removed).
