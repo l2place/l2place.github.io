@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="Laplace — projects, profiles, and a place to connect.">
+  <meta name="description" content="Laplace (@l2place) — GitHub and Discord.">
   <title>Laplace — Profile</title>
   <link rel="canonical" href="https://l2place.github.io/">
   <meta property="og:title" content="Laplace — Profile">
-  <meta property="og:description" content="Projects, profiles, and a place to connect.">
+  <meta property="og:description" content="Laplace (@l2place) — GitHub and Discord.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://l2place.github.io/">
   <link rel="icon" href="favicon.svg?v=20261231b" type="image/svg+xml">
@@ -34,10 +34,6 @@
       --accent-strong: #ffffff;
       --line: rgba(255, 255, 255, .08);
       --line-2: rgba(255, 255, 255, .13);
-      --btn-a: rgba(255, 255, 255, .05);
-      --btn-b: rgba(255, 255, 255, .02);
-      --btn-hover-a: rgba(255, 255, 255, .1);
-      --btn-hover-b: rgba(255, 255, 255, .03);
       --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
       --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
@@ -207,39 +203,30 @@
       letter-spacing: .1em;
       color: var(--accent);
     }
-    .tagline {
-      margin: 11px auto 0;
-      max-width: 34ch;
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    /* Links */
+    /* Links: vertical list */
     .links {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 30px;
-      perspective: 900px;
+      flex-direction: column;
+      width: 100%;
+      max-width: 370px;
+      margin: 28px auto 0;
+      border-top: 1px solid var(--line);
     }
     .link-btn {
       position: relative;
       overflow: hidden;
       isolation: isolate;
-      width: 216px;
-      min-height: 64px;
-      padding: 12px 14px;
+      width: 100%;
+      min-height: 66px;
+      padding: 13px 10px;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 13px;
       text-align: left;
-      border: 1px solid var(--line-2);
-      border-radius: 16px;
-      background: linear-gradient(155deg, var(--btn-a), var(--btn-b));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 26px rgba(0, 0, 0, .28);
-      transition: border-color 260ms ease, background 260ms ease, box-shadow 260ms ease, transform 260ms var(--ease);
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      transition: background 240ms ease;
       animation: rise 600ms var(--ease-out) backwards;
     }
     .link-btn:nth-child(1) { animation-delay: .18s; }
@@ -251,33 +238,38 @@
       z-index: -1;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .2), transparent 70%);
-      transition: opacity 260ms ease;
+      background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .14), transparent 72%);
+      transition: opacity 240ms ease;
     }
     .link-btn:hover, .link-btn:focus-visible {
-      border-color: rgba(255, 255, 255, .48);
-      background: linear-gradient(155deg, var(--btn-hover-a), var(--btn-hover-b));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 14px 32px rgba(0, 0, 0, .42), 0 0 34px -14px rgba(255, 255, 255, .4);
+      background: rgba(255, 255, 255, .035);
     }
     .link-btn:hover::before, .link-btn:focus-visible::before { opacity: 1; }
-    .link-btn:focus-visible { outline-offset: 3px; }
+    .link-btn:focus-visible { outline-offset: -2px; border-radius: 6px; }
     .icon {
       display: grid;
       place-items: center;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, .18);
-      background: rgba(255, 255, 255, .08);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .06);
       color: var(--accent);
-      transition: transform 260ms var(--ease), background 260ms ease, border-color 260ms ease, color 260ms ease;
+      transition: transform 240ms var(--ease), background 240ms ease, border-color 240ms ease, color 240ms ease;
     }
     .icon svg { width: 20px; height: 20px; }
-    .btn-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .label { font-size: 15.5px; font-weight: 600; line-height: 1.1; letter-spacing: -.015em; color: var(--text); }
+    .btn-copy {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+    .label { font-size: 16px; font-weight: 600; line-height: 1.1; letter-spacing: -.015em; color: var(--text); }
     .sub { font: 500 10px/1.3 var(--font-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .arrow { display: inline-flex; margin-left: auto; color: var(--faint); transition: color 160ms ease, transform 260ms var(--ease); }
+    .arrow { display: inline-flex; flex-shrink: 0; color: var(--faint); transition: color 160ms ease, transform 240ms var(--ease); }
     .arrow svg { width: 15px; height: 15px; }
     .ripple {
       position: absolute;
@@ -383,19 +375,16 @@
     @keyframes ripple { to { transform: translate(-50%, -50%) scale(40); opacity: 0; } }
 
     @media (hover: hover) and (pointer: fine) {
-      .link-btn:hover {
-        transform: perspective(900px) translateY(-3px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-      }
       .link-btn:hover .icon {
         transform: translateY(-1px) rotate(-5deg);
-        background: rgba(255, 255, 255, .16);
-        border-color: rgba(255, 255, 255, .36);
+        background: rgba(255, 255, 255, .12);
+        border-color: rgba(255, 255, 255, .32);
         color: var(--accent-strong);
       }
       .link-btn:hover .arrow { color: var(--accent-strong); transform: translate(2px, -2px); }
     }
     @media (hover: none), (pointer: coarse) {
-      .link-btn:active { background: linear-gradient(155deg, var(--btn-hover-a), var(--btn-hover-b)); }
+      .link-btn:active { background: rgba(255, 255, 255, .05); }
     }
 
     @media (max-width: 620px) {
@@ -404,9 +393,9 @@
       .motion { top: 13px; right: 13px; min-height: 32px; padding: 0 10px; }
       .avatar { width: 86px; height: 86px; }
       h1 { margin-top: 20px; font-size: clamp(2.65rem, 12vw, 3.4rem); }
-      .tagline { font-size: 14px; }
-      .links { flex-direction: column; align-items: center; margin-top: 26px; }
-      .link-btn { width: 100%; max-width: 320px; min-height: 60px; }
+      .links { margin-top: 24px; }
+      .link-btn { min-height: 62px; padding: 12px 8px; gap: 12px; }
+      .btn-copy { gap: 8px; }
     }
     @media (max-width: 380px) {
       .panel { padding: 42px 18px 24px; }
@@ -463,7 +452,6 @@
       <img class="avatar" src="avatar.jpg" width="98" height="98" alt="Laplace's illustrated avatar" fetchpriority="high">
       <h1 id="profile-name">Laplace<span>.</span></h1>
       <p class="handle">@l2place</p>
-      <p class="tagline">Projects, profiles, and a place to connect.</p>
 
       <nav class="links" aria-label="Find me online">
         <a class="link-btn" href="https://github.com/l2place" target="_blank" rel="noopener noreferrer">
@@ -539,7 +527,7 @@
         var buttons = document.querySelectorAll('.link-btn');
         buttons.forEach(function (btn) {
           var reset = function () {
-            ['--mx', '--my', '--tilt-x', '--tilt-y'].forEach(function (key) { btn.style.removeProperty(key); });
+            ['--mx', '--my'].forEach(function (key) { btn.style.removeProperty(key); });
           };
           btn.addEventListener('pointermove', function (event) {
             if (!motionOn() || !fine.matches) return;
@@ -548,8 +536,6 @@
             var y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
             btn.style.setProperty('--mx', (x * 100) + '%');
             btn.style.setProperty('--my', (y * 100) + '%');
-            btn.style.setProperty('--tilt-y', ((x - 0.5) * 7) + 'deg');
-            btn.style.setProperty('--tilt-x', ((y - 0.5) * -5) + 'deg');
           }, { passive: true });
           btn.addEventListener('pointerdown', function (event) {
             if (!motionOn()) return;
