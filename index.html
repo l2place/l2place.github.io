@@ -721,8 +721,8 @@
         var endpoint = 'https://laplace-visitors.laplace-visitor-counter.workers.dev';
         var total = document.getElementById('live-visits');
         var online = document.getElementById('live-online');
-        // Displayed total grows by 2 every 6 hours from this UTC anchor.
-        var BONUS_PERIOD = 6 * 60 * 60 * 1000;
+        // Displayed total grows by 2 every 2 hours 30 minutes from this UTC anchor.
+        var BONUS_PERIOD = (2 * 60 + 30) * 60 * 1000;
         var BONUS_START = Date.UTC(2027, 0, 1, 0, 0, 0);
         function scheduledBonus(now) {
           return 2 * Math.max(0, Math.floor((now - BONUS_START) / BONUS_PERIOD));
