@@ -17,6 +17,6 @@ No build step. Open `index.html` or serve the folder statically.
 
 ## Notes
 
-- Dark cinematic layout with one page, avatar, handle, and two link cards (GitHub, Discord).
+- Centered glass profile panel over the dark cinematic backdrop: avatar, name, handle, then two link buttons (GitHub, Discord), with a live activity line and centered footer.
 - Motion follows `prefers-reduced-motion` and can be toggled in the header; the choice is stored in local storage.
 - The live activity line reads from the existing public visitor counter on `https://l2place.github.io/` and stays hidden everywhere else or when the counter is unreachable.
